@@ -1,0 +1,1494 @@
+{
+  "currentTheme": "cute",
+  "tabs": [
+    {
+      "name": "総合",
+      "id": "all"
+    },
+    {
+      "id": "tab_1792521243706",
+      "name": "クレジット"
+    },
+    {
+      "id": "tab_1792521247460",
+      "name": "個人"
+    },
+    {
+      "name": "その他",
+      "id": "tab_1792521268477"
+    }
+  ],
+  "tags": {
+    "income": [
+      {
+        "name": "給与",
+        "id": "t_inc_1"
+      },
+      {
+        "id": "tag_1792521399291",
+        "name": "その他"
+      }
+    ],
+    "expense": [
+      {
+        "id": "tag_1792521314964",
+        "name": "生活費"
+      },
+      {
+        "name": "混合",
+        "id": "tag_1792521337762"
+      },
+      {
+        "name": "日用品",
+        "id": "t_exp_2"
+      },
+      {
+        "name": "外食",
+        "id": "tag_1792521357612"
+      },
+      {
+        "name": "その他",
+        "id": "tag_1792521319824"
+      }
+    ]
+  },
+  "anniversaries": [],
+  "tabInitialFunds": {
+    "tab_1792521243706_2026-10": 140000,
+    "tab_1792521268477_2026-10": 31000,
+    "tab_1792521243706_2026-11": 140000,
+    "tab_1792521243706_2026-12": 140000
+  },
+  "targetConfigs": {
+    "tab_1792521243706_month_2026-11": {
+      "amount": 0,
+      "mode": "expense"
+    },
+    "tab_1792521243706_month_2026-10": {
+      "amount": 0,
+      "mode": "expense"
+    },
+    "all_month_2026-10": {
+      "mode": "expense",
+      "amount": 0
+    },
+    "tab_1792521243706_month_2026-12": {
+      "mode": "expense",
+      "amount": 0
+    }
+  },
+  "excludedDates": [],
+  "periodConfig": {
+    "mode": "month",
+    "startDate": "2026-09-16",
+    "endDate": "2026-10-15"
+  },
+  "salaryConfig": {
+    "rule": "prev",
+    "day": 25,
+    "amount": ""
+  },
+  "transactions": [
+    {
+      "date": "2026-10-01",
+      "amount": 16200,
+      "memo": "",
+      "type": "expense",
+      "id": "tx_1792521514017_0",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "tagId": ""
+    },
+    {
+      "id": "tx_1792521514017_1",
+      "tagName": "生活費",
+      "amount": 5100,
+      "memo": "",
+      "type": "expense",
+      "tagId": "",
+      "date": "2026-10-02",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-03",
+      "tagId": "",
+      "memo": "",
+      "type": "expense",
+      "tagName": "生活費",
+      "id": "tx_1792521514017_2",
+      "amount": 4300
+    },
+    {
+      "date": "2026-10-05",
+      "id": "tx_1792521514017_4",
+      "amount": 4200,
+      "type": "expense",
+      "memo": "",
+      "tabId": "tab_1792521243706",
+      "tagId": "",
+      "tagName": "生活費"
+    },
+    {
+      "memo": "",
+      "type": "expense",
+      "date": "2026-10-06",
+      "amount": 10500,
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1792521514017_5",
+      "tagId": ""
+    },
+    {
+      "id": "tx_1792521514017_7",
+      "memo": "",
+      "amount": 7300,
+      "type": "expense",
+      "tagId": "",
+      "tagName": "生活費",
+      "date": "2026-10-08",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "type": "expense",
+      "memo": "",
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-09",
+      "id": "tx_1792521514017_8",
+      "tagId": "",
+      "tagName": "生活費",
+      "amount": 1500
+    },
+    {
+      "tagId": "",
+      "id": "tx_1792521514017_10",
+      "tabId": "tab_1792521243706",
+      "amount": 3700,
+      "tagName": "生活費",
+      "date": "2026-10-11",
+      "memo": "",
+      "type": "expense"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-12",
+      "id": "tx_1792521514017_11",
+      "type": "expense",
+      "memo": "",
+      "tagId": "",
+      "tagName": "生活費",
+      "amount": 2800
+    },
+    {
+      "tagName": "生活費",
+      "tagId": "",
+      "id": "tx_1792521514017_12",
+      "tabId": "tab_1792521243706",
+      "memo": "",
+      "type": "expense",
+      "amount": 10300,
+      "date": "2026-10-13"
+    },
+    {
+      "memo": "",
+      "type": "expense",
+      "tagName": "生活費",
+      "date": "2026-10-14",
+      "id": "tx_1792521514017_13",
+      "tabId": "tab_1792521243706",
+      "amount": 5000,
+      "tagId": ""
+    },
+    {
+      "tagId": "",
+      "id": "tx_1792521514017_14",
+      "amount": 6700,
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "",
+      "date": "2026-10-15"
+    },
+    {
+      "amount": 7800,
+      "type": "expense",
+      "memo": "",
+      "tagName": "生活費",
+      "date": "2026-10-16",
+      "id": "tx_1792521514017_15",
+      "tabId": "tab_1792521243706",
+      "tagId": ""
+    },
+    {
+      "date": "2026-10-17",
+      "type": "expense",
+      "memo": "",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1792521514017_16",
+      "amount": 1800,
+      "tagName": "生活費",
+      "tagId": ""
+    },
+    {
+      "type": "expense",
+      "memo": "",
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-18",
+      "amount": 2000,
+      "id": "tx_1792521514017_17",
+      "tagId": "",
+      "tagName": "生活費"
+    },
+    {
+      "date": "2026-10-19",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1792521514017_18",
+      "tagName": "生活費",
+      "tagId": "",
+      "type": "expense",
+      "memo": "",
+      "amount": 3900
+    },
+    {
+      "tagName": "生活費",
+      "id": "tx_1792521514017_19",
+      "tagId": "",
+      "tabId": "tab_1792521243706",
+      "memo": "",
+      "type": "expense",
+      "date": "2026-10-20",
+      "amount": 7300
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "date": "2026-10-10",
+      "tagId": "tag_1792521314964",
+      "amount": 3000,
+      "type": "expense",
+      "memo": "",
+      "id": "tx_1792521535032"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-21",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "type": "expense",
+      "memo": "",
+      "id": "tx_1792579529409",
+      "amount": 3000
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "amount": 2800,
+      "id": "tx_1792648193539",
+      "date": "2026-10-22",
+      "memo": "",
+      "type": "expense"
+    },
+    {
+      "tagId": "t_inc_1",
+      "amount": 185816,
+      "tabId": "tab_1792521247460",
+      "memo": "",
+      "type": "income",
+      "date": "2026-10-23",
+      "tagName": "給与",
+      "id": "tx_1792688181004"
+    },
+    {
+      "amount": 57166,
+      "tagName": "その他",
+      "id": "tx_1792688246654",
+      "memo": "家賃",
+      "type": "expense",
+      "tagId": "tag_1792521319824",
+      "date": "2026-10-27",
+      "tabId": "tab_1792521247460"
+    },
+    {
+      "id": "tx_1792688333824",
+      "tagId": "tag_1792521319824",
+      "tabId": "tab_1792521247460",
+      "type": "expense",
+      "memo": "電気代",
+      "tagName": "その他",
+      "date": "2026-10-27",
+      "amount": 18284
+    },
+    {
+      "tagName": "その他",
+      "tagId": "tag_1792521319824",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1792688380061",
+      "memo": "ネット",
+      "type": "expense",
+      "amount": 4180,
+      "date": "2026-10-27"
+    },
+    {
+      "amount": 20000,
+      "tagId": "tag_1792521319824",
+      "date": "2026-10-22",
+      "tabId": "tab_1792521247460",
+      "tagName": "その他",
+      "id": "tx_1792688463567",
+      "type": "expense",
+      "memo": "仮　麻乃用"
+    },
+    {
+      "id": "tx_1792688681394",
+      "amount": 11000,
+      "tagId": "tag_1792521319824",
+      "date": "2026-10-23",
+      "tagName": "その他",
+      "memo": "その他用",
+      "type": "expense",
+      "tabId": "tab_1792521247460"
+    },
+    {
+      "tagName": "生活費",
+      "id": "tx_1792747752057",
+      "date": "2026-10-23",
+      "amount": 6100,
+      "type": "expense",
+      "memo": "ドンキ",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1792750380906",
+      "tagName": "生活費",
+      "date": "2026-10-23",
+      "amount": 11942,
+      "memo": "ペイディ",
+      "type": "expense"
+    },
+    {
+      "tabId": "tab_1792521247460",
+      "memo": "保留",
+      "type": "expense",
+      "tagId": "tag_1792521319824",
+      "date": "2026-10-23",
+      "tagName": "その他",
+      "id": "tx_1792750422457",
+      "amount": 4000
+    },
+    {
+      "tagId": "tag_1792521399291",
+      "tagName": "その他",
+      "amount": 200,
+      "id": "tx_1792753948121",
+      "tabId": "tab_1792521268477",
+      "memo": "",
+      "type": "income",
+      "date": "2026-10-23"
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1792801170644",
+      "type": "expense",
+      "memo": "その他用",
+      "tagName": "その他",
+      "date": "2026-10-23",
+      "amount": 4000
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "tabId": "tab_1792521268477",
+      "tagName": "その他",
+      "date": "2026-10-24",
+      "amount": 14200,
+      "memo": "",
+      "type": "expense",
+      "id": "tx_1792845650620"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1792924728009",
+      "amount": 4600,
+      "date": "2026-10-25"
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "amount": 6000,
+      "tabId": "tab_1792521247460",
+      "id": "tx_1792925624003",
+      "date": "2026-10-25",
+      "type": "expense",
+      "memo": "その他用",
+      "tagName": "その他"
+    },
+    {
+      "id": "tx_1792925752169",
+      "amount": 289,
+      "memo": "セブン",
+      "type": "expense",
+      "tagId": "tag_1792521319824",
+      "tagName": "その他",
+      "tabId": "tab_1792521247460",
+      "date": "2026-10-25"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-26",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "type": "expense",
+      "memo": "ドンキ",
+      "id": "tx_1793010930455",
+      "amount": 2800
+    },
+    {
+      "type": "expense",
+      "memo": "ガス",
+      "tabId": "tab_1792521247460",
+      "tagName": "生活費",
+      "amount": 7293,
+      "date": "2026-10-27",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1793059321875"
+    },
+    {
+      "tabId": "tab_1792521247460",
+      "date": "2026-10-26",
+      "id": "tx_1793059408684",
+      "type": "expense",
+      "memo": "その他用",
+      "tagId": "tag_1792521319824",
+      "amount": 5000,
+      "tagName": "その他"
+    },
+    {
+      "amount": 6776,
+      "date": "2026-10-27",
+      "type": "expense",
+      "memo": "水",
+      "tabId": "tab_1792521247460",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1793061862031"
+    },
+    {
+      "tagName": "その他",
+      "tagId": "tag_1792521319824",
+      "id": "tx_1793061910716",
+      "tabId": "tab_1792521247460",
+      "memo": "その他用",
+      "type": "expense",
+      "date": "2026-10-27",
+      "amount": 2000
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "tabId": "tab_1792521268477",
+      "id": "tx_1793061946953",
+      "date": "2026-10-26",
+      "tagName": "その他",
+      "type": "expense",
+      "memo": "",
+      "amount": 5000
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "amount": 5000,
+      "tagName": "その他",
+      "tabId": "tab_1792521268477",
+      "type": "expense",
+      "memo": "",
+      "id": "tx_1793061966603",
+      "date": "2026-10-25"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "memo": "ヤマナカ",
+      "type": "expense",
+      "date": "2026-10-27",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "id": "tx_1793069267255",
+      "amount": 3900
+    },
+    {
+      "tagName": "生活費",
+      "tabId": "tab_1792521247460",
+      "type": "expense",
+      "memo": "セブン",
+      "date": "2026-10-27",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1793069992832",
+      "amount": 216
+    },
+    {
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1793070005748",
+      "tabId": "tab_1792521247460",
+      "type": "expense",
+      "memo": "アソベース",
+      "amount": 6000,
+      "date": "2026-10-27"
+    },
+    {
+      "type": "expense",
+      "amount": 3000,
+      "memo": "その他用",
+      "date": "2026-10-28",
+      "tagName": "その他",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1793183623676",
+      "tagId": "tag_1792521319824"
+    },
+    {
+      "memo": "",
+      "type": "expense",
+      "tabId": "tab_1792521268477",
+      "date": "2026-10-27",
+      "id": "tx_1793183633485",
+      "tagId": "tag_1792521319824",
+      "tagName": "その他",
+      "amount": 2000
+    },
+    {
+      "memo": "ランドリン",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-29",
+      "tagId": "tag_1792521319824",
+      "id": "tx_1793236775768",
+      "tagName": "その他",
+      "amount": 3000
+    },
+    {
+      "amount": 1200,
+      "id": "tx_1793237843115",
+      "date": "2026-10-29",
+      "tagId": "t_exp_2",
+      "type": "expense",
+      "memo": "ダイソー",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品"
+    },
+    {
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1793238950240",
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-29",
+      "tagName": "日用品",
+      "tagId": "t_exp_2",
+      "amount": 4200
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "amount": 3000,
+      "tabId": "tab_1792521268477",
+      "type": "expense",
+      "memo": "",
+      "tagName": "その他",
+      "id": "tx_1793240016724",
+      "date": "2026-10-28"
+    },
+    {
+      "amount": 3000,
+      "memo": "その他用",
+      "type": "expense",
+      "date": "2026-10-29",
+      "tabId": "tab_1792521247460",
+      "tagId": "tag_1792521319824",
+      "tagName": "その他",
+      "id": "tx_1793240034820"
+    },
+    {
+      "amount": 226,
+      "tagId": "tag_1792521357612",
+      "date": "2026-10-29",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1793240052830",
+      "tagName": "外食",
+      "memo": "セブン",
+      "type": "expense"
+    },
+    {
+      "date": "2026-10-29",
+      "tabId": "tab_1792521243706",
+      "memo": "ウエルシア",
+      "type": "expense",
+      "tagId": "t_exp_2",
+      "id": "tx_1793248215284",
+      "tagName": "日用品",
+      "amount": 4200
+    },
+    {
+      "memo": "ドンキ",
+      "type": "expense",
+      "amount": 3300,
+      "date": "2026-10-30",
+      "id": "tx_1793352980488",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "date": "2026-10-29",
+      "amount": 2000,
+      "type": "expense",
+      "memo": "",
+      "id": "tx_1793437971662",
+      "tabId": "tab_1792521268477",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-10-31",
+      "id": "tx_1793439245041",
+      "tagId": "tag_1792521314964",
+      "type": "expense",
+      "memo": "バリュー",
+      "tagName": "生活費",
+      "amount": 1800
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "amount": 7400,
+      "tabId": "tab_1792521243706",
+      "id": "tx_1793529599423",
+      "type": "expense",
+      "memo": "ドンキ",
+      "tagName": "生活費",
+      "date": "2026-11-01"
+    },
+    {
+      "tagName": "生活費",
+      "amount": 1600,
+      "tagId": "tag_1792521314964",
+      "date": "2026-11-02",
+      "tabId": "tab_1792521243706",
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1793615081585"
+    },
+    {
+      "tagId": "tag_1792521319824",
+      "id": "tx_1793676591932",
+      "amount": 8600,
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-03",
+      "tagName": "その他",
+      "memo": "アミーゴ　自動給餌器",
+      "type": "expense"
+    },
+    {
+      "tagName": "日用品",
+      "id": "tx_1793677121045",
+      "date": "2026-11-03",
+      "tagId": "t_exp_2",
+      "amount": 5500,
+      "tabId": "tab_1792521243706",
+      "memo": "しまむら　敷きパッド",
+      "type": "expense"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-03",
+      "tagId": "tag_1792521314964",
+      "memo": "マム　水あり",
+      "type": "expense",
+      "amount": 3100,
+      "tagName": "生活費",
+      "id": "tx_1793678152369"
+    },
+    {
+      "date": "2026-11-04",
+      "memo": "ドンキ　アダプタとケーブル",
+      "type": "expense",
+      "id": "tx_1793788547734",
+      "tabId": "tab_1792521243706",
+      "amount": 6000,
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費"
+    },
+    {
+      "tagId": "tag_1792521337762",
+      "amount": 1600,
+      "tagName": "混合",
+      "tabId": "tab_1792521243706",
+      "memo": "ダイソー",
+      "type": "expense",
+      "id": "tx_1793858672139",
+      "date": "2026-11-05"
+    },
+    {
+      "tagName": "混合",
+      "tagId": "tag_1792521337762",
+      "amount": 8600,
+      "date": "2026-11-05",
+      "tabId": "tab_1792521243706",
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1793860679402"
+    },
+    {
+      "amount": 9600,
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1793957395636",
+      "date": "2026-11-06",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "ドンキ　布団乾燥機"
+    },
+    {
+      "id": "tx_1793958437292",
+      "tagId": "tag_1792521357612",
+      "tabId": "tab_1792521243706",
+      "tagName": "外食",
+      "type": "expense",
+      "memo": "スズヒロ",
+      "date": "2026-11-06",
+      "amount": 2000
+    },
+    {
+      "tagName": "生活費",
+      "date": "2026-11-06",
+      "amount": 300,
+      "id": "tx_1793961692901",
+      "type": "expense",
+      "memo": "ヤマナカ",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "date": "2026-11-06",
+      "tagName": "日用品",
+      "memo": "ワッツ",
+      "type": "expense",
+      "id": "tx_1793962129748",
+      "tabId": "tab_1792521243706",
+      "amount": 300,
+      "tagId": "t_exp_2"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521243706",
+      "amount": 5600,
+      "tagName": "生活費",
+      "date": "2026-11-08",
+      "id": "tx_1794134620262",
+      "type": "expense",
+      "memo": "バリュー　特水　トリプルヨーグルト"
+    },
+    {
+      "id": "tx_1794219703885",
+      "tagId": "tag_1792521314964",
+      "amount": 3500,
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "memo": "ドンキ　シーツ",
+      "type": "expense",
+      "date": "2026-11-09"
+    },
+    {
+      "id": "tx_1794278478963",
+      "tagId": "tag_1792521357612",
+      "tabId": "tab_1792521243706",
+      "memo": "かつけん",
+      "type": "expense",
+      "tagName": "外食",
+      "date": "2026-11-10",
+      "amount": 1300
+    },
+    {
+      "tagName": "外食",
+      "tabId": "tab_1792521243706",
+      "memo": "かいりきや",
+      "type": "expense",
+      "tagId": "tag_1792521357612",
+      "date": "2026-11-10",
+      "id": "tx_1794278495762",
+      "amount": 1100
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品",
+      "date": "2026-11-10",
+      "id": "tx_1794280920087",
+      "tagId": "t_exp_2",
+      "memo": "スリコ　ねここたつ",
+      "type": "expense",
+      "amount": 5100
+    },
+    {
+      "date": "2026-11-10",
+      "id": "tx_1794284317034",
+      "amount": 2900,
+      "type": "expense",
+      "memo": "くすり",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "tagName": "生活費",
+      "id": "tx_1794289066298",
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521243706",
+      "memo": "ぎょうすー",
+      "type": "expense",
+      "amount": 4800,
+      "date": "2026-11-10"
+    },
+    {
+      "id": "tx_1794290855365",
+      "date": "2026-11-10",
+      "memo": "米",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "amount": 4400,
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "memo": "ガソリン",
+      "type": "expense",
+      "date": "2026-11-10",
+      "amount": 3400,
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "id": "tx_1794290867698",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "date": "2026-11-11",
+      "amount": 14500,
+      "memo": "ドンキ　オペラグラス、ワイドシーツ、バッテリー、ケーブル、みかん、",
+      "type": "expense",
+      "tagName": "その他",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521319824",
+      "id": "tx_1794394574462"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-12",
+      "tagName": "その他",
+      "tagId": "tag_1792521319824",
+      "memo": "ペット病院",
+      "type": "expense",
+      "amount": 30200,
+      "id": "tx_1794449156642"
+    },
+    {
+      "amount": 1000,
+      "tagId": "tag_1792521314964",
+      "date": "2026-11-12",
+      "id": "tx_1794464122057",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "スギ薬局"
+    },
+    {
+      "tagName": "日用品",
+      "type": "expense",
+      "memo": "ダイソー",
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-12",
+      "tagId": "t_exp_2",
+      "amount": 3300,
+      "id": "tx_1794466489760"
+    },
+    {
+      "amount": 4100,
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "date": "2026-11-13",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1794562813535",
+      "type": "expense",
+      "memo": "バリュー　ヨーグルト"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-14",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "amount": 3500,
+      "type": "expense",
+      "memo": "アミカ　ポテト",
+      "id": "tx_1794653190278"
+    },
+    {
+      "id": "tx_1794824827231",
+      "amount": 6800,
+      "memo": "ドンキ　洗剤　コンクール",
+      "type": "expense",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "date": "2026-11-16",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "amount": 16000,
+      "id": "tx_1794894255213",
+      "date": "2026-11-17",
+      "tagId": "t_exp_2",
+      "type": "expense",
+      "memo": "カラーズ",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品"
+    },
+    {
+      "date": "2026-11-17",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1794898275376",
+      "type": "expense",
+      "memo": "バリュー",
+      "tagId": "tag_1792521314964",
+      "amount": 9100,
+      "tagName": "生活費"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521243706",
+      "date": "2026-11-18",
+      "id": "tx_1794998020718",
+      "amount": 3000,
+      "memo": "すき焼き鍋",
+      "type": "expense",
+      "tagName": "生活費"
+    },
+    {
+      "type": "expense",
+      "memo": "カーマ　猫つめきり",
+      "amount": 1800,
+      "date": "2026-11-19",
+      "id": "tx_1795052931526",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品",
+      "tagId": "t_exp_2"
+    },
+    {
+      "id": "tx_1795054493248",
+      "date": "2026-11-19",
+      "amount": 4200,
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "memo": "やまなか",
+      "type": "expense",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "id": "tx_1795256621162",
+      "memo": "ドンキ",
+      "type": "expense",
+      "date": "2026-11-21",
+      "tabId": "tab_1792521243706",
+      "amount": 2400,
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "amount": 3300,
+      "tagName": "その他",
+      "tagId": "tag_1792521319824",
+      "date": "2026-11-21",
+      "id": "tx_1795258082382",
+      "tabId": "tab_1792521243706",
+      "memo": "ウエルシア",
+      "type": "expense"
+    },
+    {
+      "amount": 3500,
+      "id": "tx_1795343422696",
+      "memo": "バリュー",
+      "type": "expense",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "date": "2026-11-22",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "id": "tx_1795429136136",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "ドンキ",
+      "amount": 1800,
+      "date": "2026-11-23"
+    },
+    {
+      "amount": 2200,
+      "tagName": "日用品",
+      "tagId": "t_exp_2",
+      "date": "2026-11-24",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1795488583861",
+      "type": "expense",
+      "memo": "ダイソー"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "tagName": "生活費",
+      "memo": "バリュー",
+      "date": "2026-11-24",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1795490030459",
+      "amount": 4200
+    },
+    {
+      "tagId": "t_inc_1",
+      "id": "tx_1795536130853",
+      "amount": 207267,
+      "tabId": "tab_1792521247460",
+      "date": "2026-11-25",
+      "tagName": "給与",
+      "memo": "",
+      "type": "income"
+    },
+    {
+      "date": "2026-11-27",
+      "tabId": "tab_1792521247460",
+      "tagName": "生活費",
+      "memo": "家賃",
+      "type": "expense",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1795536292844",
+      "amount": 57166
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "amount": 4180,
+      "tabId": "tab_1792521247460",
+      "tagName": "生活費",
+      "type": "expense",
+      "memo": "ネット代",
+      "id": "tx_1795536313215",
+      "date": "2026-11-27"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1795536467550",
+      "date": "2026-11-25",
+      "tagName": "生活費",
+      "amount": 8696,
+      "memo": "ペイディ",
+      "type": "expense"
+    },
+    {
+      "amount": 15210,
+      "type": "expense",
+      "memo": "電気代",
+      "date": "2026-11-27",
+      "tagName": "生活費",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1795536805670",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "type": "expense",
+      "memo": "ドンキ",
+      "date": "2026-11-25",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1795602812045",
+      "amount": 4900,
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "date": "2026-11-25",
+      "tabId": "tab_1792521247460",
+      "id": "tx_1795604444200",
+      "memo": "入金",
+      "tagId": "tag_1792521319824",
+      "type": "expense",
+      "tagName": "その他",
+      "amount": 15000
+    },
+    {
+      "id": "tx_1795666052244",
+      "amount": 6700,
+      "type": "expense",
+      "memo": "バリュー　薬",
+      "tagId": "t_exp_2",
+      "date": "2026-11-26",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品"
+    },
+    {
+      "tagId": "t_exp_2",
+      "tabId": "tab_1792521243706",
+      "amount": 1600,
+      "date": "2026-11-26",
+      "tagName": "日用品",
+      "id": "tx_1795690461495",
+      "type": "expense",
+      "memo": "ワッツ"
+    },
+    {
+      "type": "expense",
+      "memo": "マム　水",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "date": "2026-12-01",
+      "id": "tx_1796091565745",
+      "tagId": "tag_1792521314964",
+      "amount": 3800
+    },
+    {
+      "tagId": "t_exp_2",
+      "amount": 2200,
+      "tabId": "tab_1792521243706",
+      "memo": "カーマ　猫砂",
+      "type": "expense",
+      "id": "tx_1796136308021",
+      "tagName": "日用品",
+      "date": "2026-12-01"
+    },
+    {
+      "tagName": "日用品",
+      "tagId": "t_exp_2",
+      "tabId": "tab_1792521243706",
+      "date": "2026-12-01",
+      "amount": 1300,
+      "id": "tx_1796136338055",
+      "type": "expense",
+      "memo": "ダイソー"
+    },
+    {
+      "type": "expense",
+      "memo": "ドンキ　猫砂　おもちゃ",
+      "tagName": "混合",
+      "date": "2026-12-02",
+      "id": "tx_1796207931656",
+      "amount": 5700,
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521337762"
+    },
+    {
+      "type": "expense",
+      "memo": "しまむら",
+      "amount": 2200,
+      "date": "2026-12-03",
+      "id": "tx_1796279073728",
+      "tagName": "日用品",
+      "tabId": "tab_1792521243706",
+      "tagId": "t_exp_2"
+    },
+    {
+      "date": "2026-12-03",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1796281624329",
+      "type": "expense",
+      "memo": "ダイソー",
+      "tagId": "t_exp_2",
+      "tagName": "日用品",
+      "amount": 1650
+    },
+    {
+      "amount": 6800,
+      "id": "tx_1796283462525",
+      "date": "2026-12-03",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "memo": "バリュー",
+      "type": "expense",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "amount": 6100,
+      "id": "tx_1796377061991",
+      "tagName": "生活費",
+      "date": "2026-12-04",
+      "tagId": "tag_1792521314964",
+      "type": "expense",
+      "memo": "ドンキ",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "type": "expense",
+      "memo": "バリュー",
+      "id": "tx_1796378303394",
+      "amount": 1400,
+      "date": "2026-12-04",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1796467183609",
+      "date": "2026-12-05",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "amount": 3000,
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "tagId": "t_exp_2",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品",
+      "date": "2026-12-06",
+      "amount": 8000,
+      "memo": "ウエルシア",
+      "type": "expense",
+      "id": "tx_1796555311051"
+    },
+    {
+      "id": "tx_1796639104625",
+      "memo": "ドンキ　フライパン",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "date": "2026-12-07",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "amount": 6200
+    },
+    {
+      "amount": 4300,
+      "id": "tx_1796704150794",
+      "tagName": "外食",
+      "tagId": "tag_1792521357612",
+      "date": "2026-12-08",
+      "tabId": "tab_1792521243706",
+      "memo": "ビリー",
+      "type": "expense"
+    },
+    {
+      "memo": "ダイソー",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "date": "2026-12-08",
+      "amount": 800,
+      "id": "tx_1796708781627",
+      "tagId": "t_exp_2",
+      "tagName": "日用品"
+    },
+    {
+      "memo": "バリュー",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "amount": 6600,
+      "date": "2026-12-08",
+      "tagId": "tag_1792521314964",
+      "id": "tx_1796708888244",
+      "tagName": "生活費"
+    },
+    {
+      "date": "2026-12-08",
+      "id": "tx_1796710116998",
+      "memo": "ミルリトン",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "tagName": "外食",
+      "amount": 1800,
+      "tagId": "tag_1792521357612"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "date": "2026-12-08",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "amount": 4200,
+      "memo": "米",
+      "type": "expense",
+      "id": "tx_1796710547935"
+    },
+    {
+      "id": "tx_1796811896464",
+      "tagId": "t_exp_2",
+      "tabId": "tab_1792521243706",
+      "memo": "ドンキ",
+      "type": "expense",
+      "tagName": "日用品",
+      "amount": 7900,
+      "date": "2026-12-09"
+    },
+    {
+      "amount": 1900,
+      "id": "tx_1796813093105",
+      "memo": "ダイソー",
+      "type": "expense",
+      "tagId": "t_exp_2",
+      "date": "2026-12-09",
+      "tabId": "tab_1792521243706",
+      "tagName": "日用品"
+    },
+    {
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "memo": "",
+      "type": "expense",
+      "tagId": "tag_1792521314964",
+      "date": "2026-12-09",
+      "id": "tx_1796813829583",
+      "amount": 3700
+    },
+    {
+      "amount": 2300,
+      "date": "2026-12-10",
+      "tagName": "日用品",
+      "type": "expense",
+      "memo": "ダイソー",
+      "tabId": "tab_1792521243706",
+      "tagId": "t_exp_2",
+      "id": "tx_1796870329772"
+    },
+    {
+      "id": "tx_1796982200983",
+      "amount": 3800,
+      "memo": "ドンキ",
+      "type": "expense",
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "date": "2026-12-11",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "tagName": "外食",
+      "amount": 1100,
+      "tagId": "tag_1792521357612",
+      "id": "tx_1796983615494",
+      "memo": "スズヒロ",
+      "type": "expense",
+      "date": "2026-12-11",
+      "tabId": "tab_1792521243706"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "id": "tx_1797072154306",
+      "date": "2026-12-12",
+      "amount": 4100,
+      "type": "expense",
+      "memo": "バリュー"
+    },
+    {
+      "id": "tx_1797158013751",
+      "date": "2026-12-13",
+      "tagId": "tag_1792521314964",
+      "amount": 3400,
+      "memo": "バリュー",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費"
+    },
+    {
+      "id": "tx_1797244398732",
+      "date": "2026-12-14",
+      "tagId": "t_exp_2",
+      "amount": 3800,
+      "tagName": "日用品",
+      "tabId": "tab_1792521243706",
+      "memo": "ウエルシア",
+      "type": "expense"
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "amount": 5200,
+      "tabId": "tab_1792521243706",
+      "id": "tx_1797306587452",
+      "type": "expense",
+      "memo": "バロー",
+      "date": "2026-12-15"
+    },
+    {
+      "amount": 3900,
+      "tagName": "その他",
+      "tagId": "tag_1792521319824",
+      "date": "2026-12-15",
+      "id": "tx_1797306749244",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "ガソリン"
+    },
+    {
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "date": "2026-12-16",
+      "tagId": "tag_1792521314964",
+      "memo": "バリュー",
+      "type": "expense",
+      "id": "tx_1797417282288",
+      "amount": 5900
+    },
+    {
+      "memo": "カーマ",
+      "type": "expense",
+      "tabId": "tab_1792521243706",
+      "tagName": "生活費",
+      "date": "2026-12-17",
+      "amount": 600,
+      "id": "tx_1797488477574",
+      "tagId": "tag_1792521314964"
+    },
+    {
+      "tabId": "tab_1792521243706",
+      "memo": "カーマ　年賀状",
+      "type": "expense",
+      "tagId": "tag_1792521319824",
+      "date": "2026-12-17",
+      "tagName": "その他",
+      "id": "tx_1797488587222",
+      "amount": 900
+    },
+    {
+      "tagId": "t_exp_2",
+      "amount": 500,
+      "tagName": "日用品",
+      "tabId": "tab_1792521243706",
+      "type": "expense",
+      "memo": "ダイソー",
+      "id": "tx_1797491083671",
+      "date": "2026-12-17"
+    },
+    {
+      "amount": 3800,
+      "tagName": "生活費",
+      "tagId": "tag_1792521314964",
+      "date": "2026-12-17",
+      "id": "tx_1797492404553",
+      "tabId": "tab_1792521243706",
+      "memo": "バリュー",
+      "type": "expense"
+    },
+    {
+      "type": "expense",
+      "memo": "ドンキ",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1797587363764",
+      "date": "2026-12-18",
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "amount": 8000
+    },
+    {
+      "tagId": "tag_1792521314964",
+      "tagName": "生活費",
+      "tabId": "tab_1792521243706",
+      "id": "tx_1798695826837",
+      "date": "2026-12-31",
+      "amount": 444,
+      "type": "expense",
+      "memo": ""
+    }
+  ],
+  "plans": []
+}
