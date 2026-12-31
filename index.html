@@ -258,6 +258,10 @@
                     <div>
                         <label class="text-slate-400 font-bold block mb-1">ジャンル（タグ）</label>
                         <div id="tag-select-container" class="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1.5 rounded-2xl border"></div>
+                        <div id="detail-tag-section" class="mt-2 hidden">
+                            <label class="text-slate-400 font-bold block mb-1">詳細タグ（複数選択可）</label>
+                            <div id="detail-tag-select-container" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto p-1.5 rounded-xl border border-dashed"></div>
+                        </div>
                     </div>
 
                     <div>
@@ -274,12 +278,12 @@
                             <input type="checkbox" id="tx-has-breakdown" onchange="toggleTxBreakdown()" class="w-4 h-4 accent-indigo-600">
                             <span>内訳をつける（特別な収支など）</span>
                         </label>
-                        <p class="text-[10px] text-indigo-700">複数の項目を1件の収支にまとめ、内訳の合計を金額にします。</p>
+                        <p class="text-[10px] text-indigo-700">金額欄とは別に、メモの補足として内訳を残せます。内訳の金額は収支金額や集計に影響しません。</p>
                         <div id="tx-breakdown-area" class="hidden space-y-2">
                             <div id="tx-breakdown-rows" class="space-y-2"></div>
                             <button type="button" onclick="addTxBreakdownRow()" class="w-full py-2 rounded-xl bg-white border border-indigo-200 text-indigo-700 font-bold">＋ 内訳を追加</button>
                             <div class="flex justify-between items-center text-xs font-extrabold text-indigo-900 pt-1">
-                                <span>内訳合計</span><span id="tx-breakdown-total">¥0</span>
+                                <span>内訳（メモの補足）</span><span class="font-medium">金額欄とは別管理</span>
                             </div>
                         </div>
                     </div>
@@ -652,7 +656,17 @@
                         </div>
                     </div>
                     <div>
-                        <div id="settings-tag-list" class="space-y-1.5 max-h-44 overflow-y-auto p-1 border rounded-2xl"></div>
+                        <div id="settings-tag-list" class="space-y-1.5 max-h-36 overflow-y-auto p-1 border rounded-2xl"></div>
+                    </div>
+                    <div class="border-t pt-3 space-y-2">
+                        <div class="font-extrabold text-slate-700">詳細タグの設定</div>
+                        <p class="text-[10px] text-slate-500">上の通常タグに紐づく、さらに細かい分類を設定できます。収支入力時は複数選択できます。</p>
+                        <select id="detail-parent-tag" onchange="renderSettingsDetailTagList()" class="w-full border rounded-xl px-3 py-2 bg-white font-bold"></select>
+                        <div class="flex gap-2">
+                            <input type="text" id="new-detail-tag-name" placeholder="例: 電気代、食費" class="flex-1 min-w-0 border rounded-xl px-3 py-2 focus:outline-none">
+                            <button type="button" onclick="addNewDetailTag()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white font-bold">追加</button>
+                        </div>
+                        <div id="settings-detail-tag-list" class="space-y-1.5 max-h-32 overflow-y-auto p-1 border rounded-2xl"></div>
                     </div>
                 </div>
             </div>
@@ -845,6 +859,7 @@
                 expense: [{ id: 't_exp_1', name: '食費' }, { id: 't_exp_2', name: '日用品' }, { id: 't_exp_3', name: '交通費' }],
                 income: [{ id: 't_inc_1', name: '給与' }, { id: 't_inc_2', name: '副業' }]
             },
+            detailTags: { expense: {}, income: {} },
             anniversaries: [], tabInitialFunds: {}, targetConfigs: {}, excludedDates: [],
             periodConfig: { mode: 'month', startDate: '', endDate: '' },
             salaryConfig: { day: 25, rule: 'prev', amount: '' },
@@ -1020,6 +1035,7 @@
                 });
                 if (uid !== currentUserUid) throw new Error('ログイン状態が変わったため、画面への反映を停止しました。再読み込みして確認してください。');
                 window.kakeiboData = data;
+                if (!window.kakeiboData.detailTags) window.kakeiboData.detailTags = { expense: {}, income: {} };
                 if (window.refreshAfterRestore) window.refreshAfterRestore();
                 hideCloudSafety();
                 setSaveBadge('復元完了');
@@ -1512,7 +1528,56 @@
                 `;
                 container.appendChild(item);
             });
+            renderDetailTagSettingsParent();
             lucide.createIcons();
+        }
+
+        function renderDetailTagSettingsParent() {
+            const select = document.getElementById('detail-parent-tag');
+            if (!select) return;
+            const list = window.kakeiboData.tags[settingTagType] || [];
+            const old = select.value;
+            select.innerHTML = list.map(t => `<option value="${t.id}">${escapeHtmlText(t.name)}</option>`).join('');
+            if (list.some(t => t.id === old)) select.value = old;
+            renderSettingsDetailTagList();
+        }
+
+        function renderSettingsDetailTagList() {
+            const container = document.getElementById('settings-detail-tag-list');
+            const select = document.getElementById('detail-parent-tag');
+            if (!container || !select) return;
+            const parentId = select.value;
+            const list = window.kakeiboData.detailTags?.[settingTagType]?.[parentId] || [];
+            container.innerHTML = list.length ? '' : '<p class="text-slate-400 text-center py-2">詳細タグがありません</p>';
+            list.forEach(tag => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-white rounded-xl border p-2';
+                row.innerHTML = `<span class="font-bold text-slate-700">${escapeHtmlText(tag.name)}</span><button type="button" class="text-rose-500 px-2" onclick="deleteDetailTag('${settingTagType}','${parentId}','${tag.id}')">削除</button>`;
+                container.appendChild(row);
+            });
+        }
+
+        function addNewDetailTag() {
+            const input = document.getElementById('new-detail-tag-name');
+            const name = input?.value.trim();
+            const parentId = document.getElementById('detail-parent-tag')?.value;
+            if (!name || !parentId) { alert('通常タグを選択して詳細タグ名を入力してください。'); return; }
+            if (!window.kakeiboData.detailTags) window.kakeiboData.detailTags = { expense: {}, income: {} };
+            if (!window.kakeiboData.detailTags[settingTagType]) window.kakeiboData.detailTags[settingTagType] = {};
+            const list = window.kakeiboData.detailTags[settingTagType][parentId] || (window.kakeiboData.detailTags[settingTagType][parentId] = []);
+            if (list.some(t => t.name === name)) { alert('同じ名前の詳細タグが既にあります。'); return; }
+            list.push({ id: 'detail_' + Date.now(), name });
+            input.value = '';
+            window.saveDataToCloud();
+            renderSettingsDetailTagList();
+        }
+
+        function deleteDetailTag(type, parentId, id) {
+            if (!confirm('この詳細タグを削除しますか？')) return;
+            const list = window.kakeiboData.detailTags?.[type]?.[parentId] || [];
+            window.kakeiboData.detailTags[type][parentId] = list.filter(t => t.id !== id);
+            window.saveDataToCloud();
+            renderSettingsDetailTagList();
         }
 
         function addNewTag() {
@@ -1754,7 +1819,31 @@
                 btn.innerText = tag.name;
                 btn.onclick = () => {
                     selectedTagId = tag.id;
+                    selectedDetailTagIds = [];
                     renderTagSelector();
+                };
+                container.appendChild(btn);
+            });
+            renderDetailTagSelector();
+        }
+
+        function renderDetailTagSelector() {
+            const section = document.getElementById('detail-tag-section');
+            const container = document.getElementById('detail-tag-select-container');
+            if (!section || !container) return;
+            const detailList = window.kakeiboData.detailTags?.[currentTxType]?.[selectedTagId] || [];
+            container.innerHTML = '';
+            section.classList.toggle('hidden', detailList.length === 0);
+            selectedDetailTagIds = selectedDetailTagIds.filter(id => detailList.some(t => t.id === id));
+            detailList.forEach(tag => {
+                const selected = selectedDetailTagIds.includes(tag.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-1 text-xs font-bold rounded-xl transition ${selected ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-700'}`;
+                btn.textContent = tag.name;
+                btn.onclick = () => {
+                    selectedDetailTagIds = selected ? selectedDetailTagIds.filter(id => id !== tag.id) : [...selectedDetailTagIds, tag.id];
+                    renderDetailTagSelector();
                 };
                 container.appendChild(btn);
             });
@@ -2315,6 +2404,7 @@
             if (planDateInput) planDateInput.value = dateStr;
             if (amtInput) amtInput.value = '';
             if (memoInput) memoInput.value = '';
+            selectedDetailTagIds = [];
             const breakdownCheck = document.getElementById('tx-has-breakdown');
             if (breakdownCheck) breakdownCheck.checked = false;
             const breakdownArea = document.getElementById('tx-breakdown-area');
@@ -2399,6 +2489,7 @@
                 }
             }
             renderTagSelector();
+            renderDetailTagSelector();
         }
 
         function toggleTxBreakdown() {
@@ -2423,16 +2514,9 @@
         }
 
         function updateTxBreakdownTotal() {
-            const amounts = [...document.querySelectorAll('.tx-breakdown-amount')];
-            const total = amounts.reduce((sum, input) => sum + Math.max(0, Number(input.value) || 0), 0);
-            const label = document.getElementById('tx-breakdown-total');
-            if (label) label.textContent = '¥' + total.toLocaleString('ja-JP');
+            // 内訳はメモの補足情報。通常の金額欄・集計には一切反映しない。
             const amountInput = document.getElementById('tx-amount');
-            if (document.getElementById('tx-has-breakdown')?.checked && amountInput) {
-                amountInput.value = total || '';
-                amountInput.readOnly = true;
-                amountInput.classList.add('bg-slate-100');
-            } else if (amountInput) {
+            if (amountInput) {
                 amountInput.readOnly = false;
                 amountInput.classList.remove('bg-slate-100');
             }
@@ -2452,13 +2536,13 @@
                 const hasBreakdown = !!document.getElementById('tx-has-breakdown')?.checked;
                 const breakdown = hasBreakdown ? [...document.querySelectorAll('#tx-breakdown-rows > div')].map(row => ({
                     label: row.querySelector('.tx-breakdown-label')?.value.trim() || '',
-                    amount: Number(row.querySelector('.tx-breakdown-amount')?.value) || 0
-                })).filter(item => item.label && item.amount > 0) : [];
-                const amount = hasBreakdown ? breakdown.reduce((sum, item) => sum + item.amount, 0) : (amtInput ? Number(amtInput.value) : 0);
+                    amount: row.querySelector('.tx-breakdown-amount')?.value === '' ? null : Number(row.querySelector('.tx-breakdown-amount')?.value)
+                })).filter(item => item.label) : [];
+                const amount = amtInput ? Number(amtInput.value) : 0;
 
                 if (!date) { alert('日付を選択してください。'); return; }
-                if (!amount || amount <= 0) { alert(hasBreakdown ? '内訳の項目名と金額を入力してください。' : '有効な金額を入力してください。'); return; }
-                if (hasBreakdown && breakdown.length < 1) { alert('内訳の項目名と金額を1件以上入力してください。'); return; }
+                if (!amount || amount <= 0) { alert('金額欄に有効な金額を入力してください。'); return; }
+                if (hasBreakdown && breakdown.length < 1) { alert('内訳の項目を1件以上入力してください。'); return; }
 
                 const list = d.tags[currentTxType] || [];
                 const activeTag = list.find(t => t.id === selectedTagId);
@@ -2469,6 +2553,8 @@
                     tabId: targetTab,
                     tagId: selectedTagId,
                     tagName: tagName,
+                    detailTagIds: [...selectedDetailTagIds],
+                    detailTagNames: (window.kakeiboData.detailTags?.[currentTxType]?.[selectedTagId] || []).filter(t => selectedDetailTagIds.includes(t.id)).map(t => t.name),
                     type: currentTxType,
                     amount: amount,
                     date: date,
@@ -2591,13 +2677,16 @@
                     const item = document.createElement('div');
                     item.className = "flex justify-between items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/80";
                     const isInc = t.type === 'income';
-                    const detailText = t.memo ? `${t.tagName} (${t.memo})` : t.tagName;
-                    const breakdownHtml = Array.isArray(t.breakdown) && t.breakdown.length ? `<div class="mt-1 space-y-0.5 text-[10px] text-slate-500">${t.breakdown.map(part => `<div class="flex gap-2 justify-between"><span>・${escapeHtmlText(part.label || '')}</span><span>¥${Number(part.amount || 0).toLocaleString('ja-JP')}</span></div>`).join('')}</div>` : '';
+                    const detailNames = Array.isArray(t.detailTagNames) ? t.detailTagNames : [];
+                    const detailText = [t.tagName, ...detailNames].filter(Boolean).join(' / ');
+                    const memoHtml = t.memo ? `<p class="text-[10px] text-slate-500 mt-1 whitespace-pre-wrap">${escapeHtmlText(t.memo)}</p>` : '';
+                    const breakdownHtml = Array.isArray(t.breakdown) && t.breakdown.length ? `<div class="mt-1 space-y-0.5 text-[10px] text-slate-500">${t.breakdown.map(part => `<div class="flex gap-2 justify-between"><span>・${escapeHtmlText(part.label || '')}</span><span>${part.amount !== null && part.amount !== undefined && part.amount !== '' ? '¥' + Number(part.amount || 0).toLocaleString('ja-JP') : ''}</span></div>`).join('')}</div>` : '';
 
                     item.innerHTML = `
                         <div class="min-w-0 flex-1">
                             <p class="font-extrabold text-slate-700">${escapeHtmlText(detailText)}</p>
                             <span class="text-[10px] text-slate-400 font-bold">${isInc ? '収入 💰' : '支出 💸'}</span>
+                            ${memoHtml}
                             ${breakdownHtml}
                         </div>
                         <div class="flex items-center space-x-3">
