@@ -64,6 +64,25 @@
             <p class="text-[10px] leading-relaxed text-slate-400">※メールアドレスはログインIDとして使います。メール自体のパスワードではなく、このアプリ用のパスワードを設定してください。</p>
         </div>
     </div>
+    <div id="cloud-safety-panel" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-[70] flex items-center justify-center p-4 hidden">
+      <div class="bg-white rounded-3xl p-6 max-w-sm w-full shadow-2xl space-y-4">
+        <div class="text-center">
+          <div class="w-12 h-12 bg-amber-100 text-amber-700 rounded-2xl mx-auto flex items-center justify-center"><i data-lucide="shield-alert" class="w-6 h-6"></i></div>
+          <h2 id="cloud-safety-title" class="text-base font-extrabold text-slate-800 mt-3">データを確認しています</h2>
+          <p id="cloud-safety-message" class="text-xs leading-relaxed text-slate-600 mt-2">クラウドのデータを安全に読み込んでいます。</p>
+        </div>
+        <div id="cloud-safety-actions" class="space-y-2 hidden">
+          <button onclick="retryCloudLoad()" class="w-full py-3 bg-slate-800 text-white rounded-xl text-xs font-extrabold">もう一度読み込む</button>
+          <label class="block w-full py-3 bg-slate-100 text-slate-700 rounded-xl text-xs font-extrabold text-center cursor-pointer">バックアップから復元する<input type="file" accept="application/json,.json" class="hidden" onchange="restoreCloudBackup(event)"></label>
+        </div>
+        <div id="cloud-missing-actions" class="space-y-2 hidden">
+          <p class="text-[11px] text-rose-700 bg-rose-50 rounded-xl p-3 font-bold">以前からこのアカウントを使っていた場合は、新規作成を選ばないでください。別のログイン方法・アカウントで保存されている可能性があります。</p>
+          <button onclick="retryCloudLoad()" class="w-full py-3 bg-slate-800 text-white rounded-xl text-xs font-extrabold">もう一度確認する</button>
+          <button onclick="startNewCloudData()" class="w-full py-3 bg-rose-50 text-rose-700 rounded-xl text-xs font-extrabold">初めて利用するため新規作成する</button>
+        </div>
+      </div>
+    </div>
+
     <!-- ヘッダー -->
     <header id="app-header" class="backdrop-blur border-b sticky top-0 z-20 shadow-sm transition-colors duration-300">
         <div class="max-w-xl mx-auto px-4 py-2.5 flex items-center justify-between">
@@ -612,7 +631,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
         const firebaseConfig = {
           apiKey: "AIzaSyAoNZm6KwPQuWbC0W65sOh4soLMx1UoUrQ",
@@ -760,6 +779,10 @@
         };
 
         let currentUserUid = null;
+        let cloudLoadState = 'loading';
+        let cloudLoadToken = 0;
+        const cloudDocRef = uid => doc(db, "users", uid, "data", "main");
+
         window.kakeiboData = {
             currentTheme: 'cute',
             tabs: [{ id: 'all', name: '総合' }, { id: 'personal', name: 'プライベート' }],
@@ -773,49 +796,161 @@
             transactions: [], plans: []
         };
 
+        function isPlainObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+        function isValidCloudData(d) {
+            if (!isPlainObject(d) || !Array.isArray(d.tabs) || !d.tabs.every(x => isPlainObject(x) && typeof x.id === 'string' && typeof x.name === 'string')) return false;
+            if (!isPlainObject(d.tags) || !Array.isArray(d.tags.expense) || !Array.isArray(d.tags.income)) return false;
+            if (!Array.isArray(d.transactions) || !d.transactions.every(x => isPlainObject(x) && typeof x.id === 'string' && typeof x.date === 'string' && Number.isFinite(Number(x.amount)))) return false;
+            if (!Array.isArray(d.plans) || !d.plans.every(x => isPlainObject(x) && typeof x.id === 'string' && typeof x.date === 'string')) return false;
+            for (const k of ['anniversaries','excludedDates']) if (d[k] !== undefined && !Array.isArray(d[k])) return false;
+            for (const k of ['tabInitialFunds','targetConfigs','periodConfig','salaryConfig']) if (d[k] !== undefined && !isPlainObject(d[k])) return false;
+            return true;
+        }
+        function showCloudSafety(state, message = '') {
+            cloudLoadState = state;
+            const panel = document.getElementById('cloud-safety-panel');
+            const title = document.getElementById('cloud-safety-title');
+            const msg = document.getElementById('cloud-safety-message');
+            const actions = document.getElementById('cloud-safety-actions');
+            const missing = document.getElementById('cloud-missing-actions');
+            if (!panel) return;
+            panel.classList.remove('hidden'); actions.classList.add('hidden'); missing.classList.add('hidden');
+            if (state === 'loading') {
+                title.textContent = 'データを確認しています';
+                msg.textContent = 'クラウドのデータを安全に読み込んでいます。完了するまで操作しないでください。';
+            } else if (state === 'missing') {
+                title.textContent = '保存データが見つかりません';
+                msg.textContent = message || 'このログインアカウントの保存データが見つかりません。過去のデータがある場合は、新規作成せず、まず再確認してください。';
+                missing.classList.remove('hidden');
+            } else {
+                title.textContent = 'データを読み込めませんでした';
+                msg.textContent = message || '通信やデータ形式の問題で読み込みを完了できませんでした。データ保護のため操作と保存を停止しています。';
+                actions.classList.remove('hidden');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        function hideCloudSafety() { document.getElementById('cloud-safety-panel')?.classList.add('hidden'); }
+        function setSaveBadge(value) { const el = document.getElementById('save-badge'); if (el) el.textContent = value; }
+
         window.saveDataToCloud = async function() {
-            if (!currentUserUid) return;
+            if (!currentUserUid || cloudLoadState !== 'ready') return false;
+            const snapshot = JSON.parse(JSON.stringify(window.kakeiboData));
+            if (!isValidCloudData(snapshot)) {
+                setSaveBadge('保存停止');
+                showCloudSafety('error', '保存前のデータ検証に失敗しました。クラウドデータを守るため保存を停止しました。');
+                return false;
+            }
+            const uid = currentUserUid;
             try {
-                const docRef = doc(db, "users", currentUserUid, "data", "main");
-                await setDoc(docRef, window.kakeiboData);
-                const badge = document.getElementById('save-badge');
-                if (badge) {
-                    badge.innerHTML = '<i data-lucide="cloud-check" class="w-3 h-3"></i> 同期完了';
-                    setTimeout(() => badge.innerHTML = '<i data-lucide="cloud-check" class="w-3 h-3"></i> 同期中', 2000);
-                    lucide.createIcons();
-                }
-            } catch (e) { console.error("保存エラー:", e); }
+                await runTransaction(db, async tx => {
+                    const ref = cloudDocRef(uid);
+                    const snap = await tx.get(ref);
+                    if (!snap.exists()) throw new Error('CLOUD_DOCUMENT_MISSING');
+                    tx.set(ref, snapshot);
+                });
+                if (uid === currentUserUid && cloudLoadState === 'ready') setSaveBadge('同期完了');
+                return true;
+            } catch (e) {
+                console.error('保存エラー:', e);
+                setSaveBadge('同期エラー');
+                if (e.message === 'CLOUD_DOCUMENT_MISSING') showCloudSafety('missing', '保存先データが見つからなくなりました。新規作成せず、まず再読み込みしてください。');
+                else showCloudSafety('error', 'クラウドへの保存に失敗しました。通信状態を確認して再読み込みしてください。');
+                return false;
+            }
         };
 
         async function loadDataFromCloud(uid) {
+            const token = ++cloudLoadToken;
+            showCloudSafety('loading');
             try {
-                const docRef = doc(db, "users", uid, "data", "main");
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    window.kakeiboData = { ...window.kakeiboData, ...docSnap.data() };
-                } else {
-                    await setDoc(docRef, window.kakeiboData);
+                const snap = await getDoc(cloudDocRef(uid));
+                if (token !== cloudLoadToken || uid !== currentUserUid) return false;
+                if (!snap.exists()) { showCloudSafety('missing'); return false; }
+                const data = snap.data();
+                if (!isValidCloudData(data)) {
+                    showCloudSafety('error', 'クラウド上のデータ形式を確認できませんでした。既存データを変更せず停止しています。');
+                    return false;
                 }
-            } catch (e) { console.error("読み込みエラー:", e); }
+                window.kakeiboData = { ...window.kakeiboData, ...data };
+                cloudLoadState = 'ready';
+                hideCloudSafety();
+                setSaveBadge('同期完了');
+                return true;
+            } catch (e) {
+                console.error('読み込みエラー:', e);
+                if (token === cloudLoadToken) showCloudSafety('error');
+                return false;
+            }
         }
+
+        window.retryCloudLoad = async function() {
+            if (!currentUserUid) return;
+            const uid = currentUserUid;
+            if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
+        };
+
+        window.startNewCloudData = async function() {
+            if (!currentUserUid || cloudLoadState !== 'missing') return;
+            if (!confirm('このアカウントに保存データがないことを再確認し、新しい家計簿データを作成します。以前のデータがある可能性がある場合はキャンセルしてください。新規作成しますか？')) return;
+            const uid = currentUserUid;
+            showCloudSafety('loading');
+            try {
+                await runTransaction(db, async tx => {
+                    const ref = cloudDocRef(uid);
+                    const snap = await tx.get(ref);
+                    if (snap.exists()) throw new Error('CLOUD_DOCUMENT_ALREADY_EXISTS');
+                    tx.set(ref, window.kakeiboData);
+                });
+                if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
+            } catch (e) {
+                console.error('新規作成エラー:', e);
+                showCloudSafety('error', '新規作成を完了できませんでした。既存データを上書きしていません。再読み込みしてください。');
+            }
+        };
+
+        window.downloadCloudBackup = function() {
+            const blob = new Blob([JSON.stringify(window.kakeiboData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url; a.download = 'saldo-note-backup-' + new Date().toISOString().slice(0,10) + '.json';
+            a.click(); URL.revokeObjectURL(url);
+        };
+
+        window.restoreCloudBackup = async function(event) {
+            const file = event.target.files?.[0]; event.target.value = '';
+            if (!file || !currentUserUid) return;
+            try {
+                const data = JSON.parse(await file.text());
+                if (!isValidCloudData(data)) throw new Error('バックアップのデータ形式が正しくありません。');
+                if (!confirm('選択したバックアップでクラウド上のデータを置き換えます。復元前に現在のデータをバックアップしましたか？続けますか？')) return;
+                const uid = currentUserUid;
+                await runTransaction(db, async tx => {
+                    const ref = cloudDocRef(uid);
+                    const snap = await tx.get(ref);
+                    tx.set(ref, data);
+                });
+                if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
+            } catch (e) {
+                console.error('復元エラー:', e);
+                showCloudSafety('error', e.message || 'バックアップの復元に失敗しました。');
+            }
+        };
 
         window.setAuthMode('login');
         onAuthStateChanged(auth, async (user) => {
             const overlay = document.getElementById('login-overlay');
+            cloudLoadToken++;
             if (user) {
                 currentUserUid = user.uid;
-                if (overlay) {
-                    overlay.classList.add('hidden');
-                    overlay.classList.remove('flex');
-                }
-                await loadDataFromCloud(user.uid);
-                initApp();
+                cloudLoadState = 'loading';
+                if (overlay) { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }
+                const loaded = await loadDataFromCloud(user.uid);
+                if (loaded && currentUserUid === user.uid) initApp();
             } else {
                 currentUserUid = null;
-                if (overlay) {
-                    overlay.classList.remove('hidden');
-                    overlay.classList.add('flex');
-                }
+                cloudLoadState = 'loading';
+                hideCloudSafety();
+                if (overlay) { overlay.classList.remove('hidden'); overlay.classList.add('flex'); }
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         });
