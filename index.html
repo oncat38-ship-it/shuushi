@@ -518,9 +518,8 @@
                 </button>
                 <div class="border rounded-2xl p-3 space-y-2">
                     <p class="font-extrabold text-slate-700">バックアップから復元</p>
-                    <p class="text-slate-500 leading-relaxed">選択したファイルの内容で、現在のクラウドデータを置き換えます。必要な場合は、先に現在のデータをバックアップしてください。</p>
+                    <p class="text-slate-500 leading-relaxed">選択したファイルの内容で、現在のクラウドデータを置き換えます。復元前に現在のデータのバックアップダウンロードを開始します。</p>
                     <label class="block w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-center font-extrabold cursor-pointer border border-rose-200">バックアップファイルを選択<input type="file" accept="application/json,.json" class="hidden" onchange="restoreCloudBackup(event)"></label>
-                    <p id="restore-backup-status" class="hidden rounded-xl bg-sky-50 border border-sky-200 p-3 text-sky-800 font-bold leading-relaxed" role="status" aria-live="polite"></p>
                 </div>
                 <p class="text-[10px] text-slate-400 leading-relaxed">※このJSONバックアップには収支データや設定が含まれます。今後追加するレシート画像などのファイル本体は、別途バックアップ対象にする予定です。</p>
             </div>
@@ -937,8 +936,7 @@
             }
         };
 
-        window.downloadCloudBackup = function(options = {}) {
-            const beforeRestore = options.beforeRestore === true;
+        window.downloadCloudBackup = function() {
             if (!currentUserUid || cloudLoadState !== 'ready') {
                 alert('クラウドデータの読み込みが完了していないため、バックアップを作成できません。先に再読み込みしてください。');
                 return false;
@@ -951,70 +949,31 @@
             const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = (beforeRestore ? 'saldo-note-before-restore-' : 'saldo-note-backup-') + new Date().toISOString().slice(0,10) + '.json';
+            a.href = url; a.download = 'saldo-note-backup-' + new Date().toISOString().slice(0,10) + '.json';
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
             return true;
         };
 
         window.restoreCloudBackup = async function(event) {
-            const file = event.target.files?.[0];
-            event.target.value = '';
+            const file = event.target.files?.[0]; event.target.value = '';
             if (!file || !currentUserUid) return;
-
-            const status = document.getElementById('restore-backup-status');
-            const uid = currentUserUid;
             try {
-                // Read and validate the selected backup before changing cloud data.
+                if (cloudLoadState !== 'ready') throw new Error('現在のクラウドデータを正常に読み込めていないため、復元を停止しました。先に再読み込みしてください。');
                 const data = JSON.parse(await file.text());
-                if (!isValidCloudData(data)) {
-                    throw new Error('バックアップのデータ形式が正しくありません。');
-                }
-                if (cloudLoadState !== 'ready') {
-                    throw new Error('現在のクラウドデータを正常に読み込めていないため、復元を停止しました。先に再読み込みしてください。');
-                }
-                if (!confirm('選択したバックアップで、現在のクラウドデータを置き換えます。
-
-復元前に現在のデータを残したい場合は、先に「今すぐバックアップを保存」を実行してください。
-
-このファイルから復元しますか？')) return;
-
-                if (status) {
-                    status.textContent = 'バックアップをクラウドに復元しています。画面を閉じずにお待ちください。';
-                    status.classList.remove('hidden');
-                }
-                setSaveBadge('復元中');
-
+                if (!isValidCloudData(data)) throw new Error('バックアップのデータ形式が正しくありません。');
+                if (!confirm('復元前に、現在のデータのバックアップダウンロードを開始します。ファイルが端末に保存されたことを確認してから、選択したバックアップでクラウドデータを置き換えてください。続けますか？')) return;
+                if (!window.downloadCloudBackup()) throw new Error('現在のデータのバックアップを作成できなかったため、復元を中止しました。');
+                const uid = currentUserUid;
                 await runTransaction(db, async tx => {
                     const ref = cloudDocRef(uid);
                     const snap = await tx.get(ref);
-                    if (!snap.exists()) {
-                        throw new Error('保存先データが見つからないため、復元を中止しました。');
-                    }
+                    if (!snap.exists()) throw new Error('保存先データが見つからないため、復元を中止しました。');
                     tx.set(ref, data);
                 });
-
-                // The transaction has committed. Update the in-memory copy directly;
-                // do not trigger another loading cycle that could leave the safety panel stuck.
-                if (uid !== currentUserUid) {
-                    throw new Error('ログイン状態が変わったため、画面の更新を中止しました。再読み込みしてください。');
-                }
-                window.kakeiboData = { ...window.kakeiboData, ...data };
-                cloudLoadState = 'ready';
-                hideCloudSafety();
-                setSaveBadge('同期完了');
-                if (status) {
-                    status.textContent = '復元が完了しました。';
-                    status.classList.remove('hidden');
-                }
-                initApp();
+                if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
             } catch (e) {
                 console.error('復元エラー:', e);
-                if (status) {
-                    status.textContent = '復元できませんでした。' + (e.message || 'エラーが発生しました。');
-                    status.classList.remove('hidden');
-                }
-                setSaveBadge('復元エラー');
                 showCloudSafety('error', e.message || 'バックアップの復元に失敗しました。');
             }
         };
