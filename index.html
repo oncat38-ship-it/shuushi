@@ -476,6 +476,14 @@
                     <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
                 </button>
 
+                <button onclick="showSettingsDetail('backup')" class="w-full p-3.5 bg-amber-50/80 hover:bg-amber-100 rounded-2xl border border-amber-200 flex items-center justify-between font-bold text-amber-800 transition">
+                    <div class="flex items-center space-x-3">
+                        <div class="p-2 bg-amber-500 text-white rounded-xl"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                        <span>バックアップ・データ復元</span>
+                    </div>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-amber-500"></i>
+                </button>
+
                 <button onclick="showSettingsDetail('tags')" class="w-full p-3.5 bg-slate-50/80 hover:bg-slate-100 rounded-2xl border flex items-center justify-between font-bold text-slate-700 transition">
                     <div class="flex items-center space-x-3">
                         <div class="p-2 bg-rose-100 text-rose-600 rounded-xl"><i data-lucide="tags" class="w-4 h-4"></i></div>
@@ -498,6 +506,22 @@
                         <i data-lucide="log-out" class="w-4 h-4"></i> ログアウトする
                     </button>
                 </div>
+            </div>
+
+            <div id="settings-page-backup" class="space-y-4 text-xs overflow-y-auto flex-1 pr-1 hidden">
+                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-3 space-y-2">
+                    <p class="font-extrabold text-amber-900">大切なデータを守るために</p>
+                    <p class="leading-relaxed text-amber-800">バックアップを端末にダウンロードして保管できます。機種変更や万一のデータ復元に備え、定期的に保存してください。</p>
+                </div>
+                <button type="button" onclick="downloadCloudBackup()" class="w-full p-3.5 bg-slate-800 hover:bg-slate-700 text-white rounded-2xl font-extrabold flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> 今すぐバックアップを保存
+                </button>
+                <div class="border rounded-2xl p-3 space-y-2">
+                    <p class="font-extrabold text-slate-700">バックアップから復元</p>
+                    <p class="text-slate-500 leading-relaxed">選択したファイルの内容で、現在のクラウドデータを置き換えます。復元前に現在のデータのバックアップダウンロードを開始します。</p>
+                    <label class="block w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-center font-extrabold cursor-pointer border border-rose-200">バックアップファイルを選択<input type="file" accept="application/json,.json" class="hidden" onchange="restoreCloudBackup(event)"></label>
+                </div>
+                <p class="text-[10px] text-slate-400 leading-relaxed">※このJSONバックアップには収支データや設定が含まれます。今後追加するレシート画像などのファイル本体は、別途バックアップ対象にする予定です。</p>
             </div>
 
             <div id="settings-page-theme" class="space-y-4 text-xs overflow-y-auto flex-1 pr-1 hidden">
@@ -913,24 +937,38 @@
         };
 
         window.downloadCloudBackup = function() {
-            const blob = new Blob([JSON.stringify(window.kakeiboData, null, 2)], { type: 'application/json' });
+            if (!currentUserUid || cloudLoadState !== 'ready') {
+                alert('クラウドデータの読み込みが完了していないため、バックアップを作成できません。先に再読み込みしてください。');
+                return false;
+            }
+            const snapshot = JSON.parse(JSON.stringify(window.kakeiboData));
+            if (!isValidCloudData(snapshot)) {
+                alert('データ形式の確認に失敗したため、バックアップを停止しました。');
+                return false;
+            }
+            const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url; a.download = 'saldo-note-backup-' + new Date().toISOString().slice(0,10) + '.json';
-            a.click(); URL.revokeObjectURL(url);
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            return true;
         };
 
         window.restoreCloudBackup = async function(event) {
             const file = event.target.files?.[0]; event.target.value = '';
             if (!file || !currentUserUid) return;
             try {
+                if (cloudLoadState !== 'ready') throw new Error('現在のクラウドデータを正常に読み込めていないため、復元を停止しました。先に再読み込みしてください。');
                 const data = JSON.parse(await file.text());
                 if (!isValidCloudData(data)) throw new Error('バックアップのデータ形式が正しくありません。');
-                if (!confirm('選択したバックアップでクラウド上のデータを置き換えます。復元前に現在のデータをバックアップしましたか？続けますか？')) return;
+                if (!confirm('復元前に、現在のデータのバックアップダウンロードを開始します。ファイルが端末に保存されたことを確認してから、選択したバックアップでクラウドデータを置き換えてください。続けますか？')) return;
+                if (!window.downloadCloudBackup()) throw new Error('現在のデータのバックアップを作成できなかったため、復元を中止しました。');
                 const uid = currentUserUid;
                 await runTransaction(db, async tx => {
                     const ref = cloudDocRef(uid);
                     const snap = await tx.get(ref);
+                    if (!snap.exists()) throw new Error('保存先データが見つからないため、復元を中止しました。');
                     tx.set(ref, data);
                 });
                 if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
@@ -1167,6 +1205,7 @@
             document.getElementById('settings-back-btn').classList.add('hidden');
             document.getElementById('settings-page-menu').classList.remove('hidden');
             document.getElementById('settings-page-theme').classList.add('hidden');
+            document.getElementById('settings-page-backup').classList.add('hidden');
             document.getElementById('settings-page-tabs').classList.add('hidden');
             document.getElementById('settings-page-anniversaries').classList.add('hidden');
             document.getElementById('settings-page-salary').classList.add('hidden');
@@ -1179,13 +1218,17 @@
             document.getElementById('settings-back-btn').classList.remove('hidden');
             document.getElementById('settings-page-menu').classList.add('hidden');
             document.getElementById('settings-page-theme').classList.add('hidden');
+            document.getElementById('settings-page-backup').classList.add('hidden');
             document.getElementById('settings-page-tabs').classList.add('hidden');
             document.getElementById('settings-page-anniversaries').classList.add('hidden');
             document.getElementById('settings-page-salary').classList.add('hidden');
             document.getElementById('settings-page-tags').classList.add('hidden');
             document.getElementById('settings-page-feedback').classList.add('hidden');
 
-            if (page === 'theme') {
+            if (page === 'backup') {
+                document.getElementById('settings-header-title').innerText = 'バックアップ・復元';
+                document.getElementById('settings-page-backup').classList.remove('hidden');
+            } else if (page === 'theme') {
                 document.getElementById('settings-header-title').innerText = 'テーマ設定 🎨';
                 document.getElementById('settings-page-theme').classList.remove('hidden');
             } else if (page === 'tabs') {
