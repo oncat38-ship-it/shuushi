@@ -22,6 +22,79 @@
         .anniversary-badge-animation {
             animation: pulse-attention 2.5s infinite ease-in-out;
         }
+        /* スマホ向け入力画面：読みやすさを優先し、通常画面では一画面に収める */
+        #add-modal, #day-detail-modal { padding: 10px; }
+        #add-modal-content, #day-detail-modal-content {
+            width: min(100%, 520px); max-height: calc(100dvh - 20px);
+            display: flex; flex-direction: column; overflow: hidden;
+            box-sizing: border-box; padding: 16px; gap: 12px; border-radius: 20px;
+        }
+        #add-modal-content > .overflow-y-auto {
+            min-height: 0; overflow-y: auto !important; overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch; padding-right: 2px;
+        }
+        #add-modal-content input:not([type="checkbox"]), #add-modal-content select,
+        #add-modal-content textarea {
+            width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box;
+            font-size: 15px; border-radius: 11px;
+        }
+        #add-modal-content label { line-height: 1.4; }
+        #add-modal-content button, #day-detail-modal-content button { touch-action: manipulation; }
+        #tag-select-container { max-height: 100px; overflow-y: auto; }
+        #tx-memo { min-height: 58px; max-height: 90px; resize: vertical; }
+        #add-modal-content #save-tx-btn { min-height: 46px; border-radius: 13px; font-size: 14px; }
+        #tx-special-wrap { min-height: 48px; align-items: center; padding: 9px 12px; }
+        #tx-special-wrap input { width: 18px; height: 18px; flex: 0 0 auto; }
+        @media (max-width: 600px) {
+            #add-modal, #day-detail-modal { padding: 7px; align-items: center; }
+            #add-modal-content, #day-detail-modal-content {
+                width: 100%; max-width: 460px; max-height: calc(100dvh - 14px);
+                padding: 12px; gap: 8px; border-radius: 17px;
+            }
+            #add-modal-content > .flex.justify-between { min-height: 30px; }
+            #add-modal-title { font-size: 15px; }
+            #add-modal-content > .overflow-y-auto { padding-right: 1px; }
+            #add-modal-content > .overflow-y-auto > .grid.grid-cols-3 {
+                gap: 5px; padding: 4px; margin-bottom: 8px;
+            }
+            #add-modal-content > .overflow-y-auto > .grid.grid-cols-3 button {
+                min-height: 38px; padding: 7px 3px; font-size: 12px; white-space: nowrap;
+            }
+            #form-tx-section, #form-plan-section { gap: 9px; }
+            #form-tx-section > * { margin-top: 0 !important; }
+            #form-tx-section label, #form-plan-section label {
+                font-size: 12px; margin-bottom: 4px; line-height: 1.35;
+            }
+            #form-tx-section > div:first-child, #form-plan-section > div:first-child {
+                min-height: 42px; padding: 7px 10px; border-radius: 11px;
+            }
+            #form-tx-section .grid.grid-cols-2 { gap: 8px; }
+            #form-tx-section .grid.grid-cols-2 button {
+                min-height: 42px; padding: 8px; border-radius: 11px; font-size: 14px;
+            }
+            #tag-select-container {
+                max-height: 86px; min-height: 38px; overflow-y: auto;
+                padding: 5px; gap: 5px; border-radius: 11px;
+            }
+            #tag-select-container button {
+                min-height: 32px; padding: 6px 10px; font-size: 12px; border-radius: 9px;
+            }
+            #form-tx-section input:not([type="checkbox"]), #form-tx-section select,
+            #form-plan-section input {
+                min-height: 42px; padding: 8px 11px; font-size: 15px; border-radius: 11px;
+            }
+            #form-tx-section #tx-amount { font-size: 18px; font-weight: 800; }
+            #tx-memo { min-height: 58px; max-height: 78px; padding: 8px 10px; font-size: 14px; line-height: 1.45; }
+            #tx-special-wrap { min-height: 48px; padding: 8px 10px; gap: 9px; border-radius: 11px; font-size: 12px; }
+            #tx-special-wrap span span { font-size: 11px; }
+            #add-modal-content #save-tx-btn { min-height: 44px; padding: 10px; border-radius: 12px; font-size: 14px; }
+        }
+        @media (max-height: 620px) and (max-width: 600px) {
+            #add-modal-content { gap: 6px; padding: 9px; }
+            #form-tx-section { gap: 6px; }
+            #tx-memo { min-height: 46px; max-height: 56px; }
+            #tag-select-container { max-height: 66px; }
+        }
     </style>
 </head>
 <body id="app-body" class="antialiased min-h-screen pb-12 transition-colors duration-300">
@@ -267,8 +340,12 @@
 
                     <div>
                         <label class="text-slate-400 font-bold block mb-1">詳細・メモ（任意）</label>
-                        <input type="text" id="tx-memo" placeholder="例: メモ書きなど" class="w-full border rounded-2xl px-3.5 py-2 focus:outline-none">
+                        <textarea id="tx-memo" rows="2" placeholder="例: 購入した理由や内容など" class="w-full border rounded-2xl px-3.5 py-2 focus:outline-none resize-y"></textarea>
                     </div>
+                    <label id="tx-special-wrap" class="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                        <input type="checkbox" id="tx-special" class="accent-amber-600">
+                        <span>特別な支出として記録する<br><span class="font-normal text-[11px] text-amber-700">普段買わないもの・奮発した買い物など</span></span>
+                    </label>
                 </div>
 
                 <div id="form-plan-section" class="space-y-2.5 hidden">
@@ -1005,6 +1082,7 @@
         let currentMonth = now.getMonth() + 1;
         let currentTabId = 'all';
         let currentEntryMode = 'tx';
+        let editingEntryId = null;
         let currentTxType = 'expense';
         let selectedTagId = '';
         let settingTagType = 'expense';
@@ -2239,6 +2317,9 @@
         }
 
         function openAddModal(dateStr = '') {
+            editingEntryId = null;
+            const saveBtn = document.getElementById('save-tx-btn');
+            if (saveBtn) saveBtn.innerText = '保存する';
             closeDayDetailModal();
             if (!dateStr) {
                 dateStr = `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -2257,6 +2338,8 @@
             if (planDateInput) planDateInput.value = dateStr;
             if (amtInput) amtInput.value = '';
             if (memoInput) memoInput.value = '';
+            const specialInput = document.getElementById('tx-special');
+            if (specialInput) specialInput.checked = false;
             if (planMemoInput) planMemoInput.value = '';
             if (titleInput) titleInput.value = '';
             
@@ -2269,6 +2352,45 @@
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
             }
+        }
+
+        function escapeHtmlText(value) {
+            return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+
+        function editTransaction(id) {
+            const tx = (window.kakeiboData.transactions || []).find(x => x.id === id);
+            if (!tx || tx.isSalaryAuto) return;
+            openAddModal(tx.date);
+            editingEntryId = id;
+            currentTxType = tx.type || 'expense';
+            selectedTagId = tx.tagId || ((window.kakeiboData.tags[currentTxType] || []).find(t => t.name === tx.tagName)?.id || '');
+            setEntryMode('tx');
+            setTxType(currentTxType);
+            const tagList = window.kakeiboData.tags[currentTxType] || [];
+            if (!tagList.some(t => t.id === selectedTagId)) selectedTagId = '';
+            renderTagSelector();
+            document.getElementById('tx-date').value = tx.date || '';
+            document.getElementById('tx-amount').value = tx.amount ?? '';
+            document.getElementById('tx-memo').value = tx.memo || '';
+            document.getElementById('tx-special').checked = !!tx.isSpecial;
+            const saveBtn = document.getElementById('save-tx-btn');
+            if (saveBtn) saveBtn.innerText = '変更を保存';
+            document.getElementById('add-modal-title').innerText = '登録内容を編集';
+        }
+
+        function editPlan(id) {
+            const plan = (window.kakeiboData.plans || []).find(x => x.id === id);
+            if (!plan) return;
+            openAddModal(plan.date);
+            editingEntryId = id;
+            setEntryMode('plan');
+            document.getElementById('plan-date').value = plan.date || '';
+            document.getElementById('plan-title').value = plan.title || '';
+            document.getElementById('plan-memo').value = plan.memo || '';
+            const saveBtn = document.getElementById('save-tx-btn');
+            if (saveBtn) saveBtn.innerText = '変更を保存';
+            document.getElementById('add-modal-title').innerText = '予定を編集';
         }
 
         function closeAddModal() {
@@ -2333,10 +2455,18 @@
                     incBtn.className = "py-2 rounded-2xl font-bold bg-emerald-500 text-white shadow-sm transition";
                 }
             }
+            const specialWrap = document.getElementById('tx-special-wrap');
+            const specialInput = document.getElementById('tx-special');
+            if (specialWrap) specialWrap.classList.toggle('hidden', type !== 'expense');
+            if (specialInput && type !== 'expense') specialInput.checked = false;
             renderTagSelector();
         }
 
         function saveEntry() {
+            if (cloudLoadState !== 'ready') {
+                alert('クラウドデータの読み込みが完了していないため、保存できません。読み込み状態を確認してください。');
+                return;
+            }
             const d = window.kakeiboData;
             const targetTab = currentTabId === 'all' ? (d.tabs[1] ? d.tabs[1].id : 'general') : currentTabId;
 
@@ -2354,19 +2484,28 @@
 
                 const list = d.tags[currentTxType] || [];
                 const activeTag = list.find(t => t.id === selectedTagId);
-                const tagName = activeTag ? activeTag.name : '未指定';
-
+                const originalTx = editingEntryId ? d.transactions.find(t => t.id === editingEntryId) : null;
+                if (editingEntryId && !originalTx) { alert('編集対象のデータが見つかりません。'); return; }
+                const tagName = activeTag ? activeTag.name : (originalTx?.tagName || '未指定');
+                const isSpecial = currentTxType === 'expense' && !!document.getElementById('tx-special')?.checked;
                 const newTx = {
-                    id: 'tx_' + Date.now(),
-                    tabId: targetTab,
-                    tagId: selectedTagId,
+                    id: originalTx ? originalTx.id : 'tx_' + Date.now(),
+                    tabId: originalTx?.tabId || targetTab,
+                    tagId: selectedTagId || originalTx?.tagId || '',
                     tagName: tagName,
                     type: currentTxType,
                     amount: amount,
                     date: date,
-                    memo: memo
+                    memo: memo,
+                    isSpecial: isSpecial
                 };
-                d.transactions.push(newTx);
+                if (originalTx) {
+                    const index = d.transactions.findIndex(t => t.id === editingEntryId);
+                    if (index < 0) { alert('編集対象のデータが見つかりません。'); return; }
+                    d.transactions[index] = { ...d.transactions[index], ...newTx };
+                } else {
+                    d.transactions.push(newTx);
+                }
             } 
             else if (currentEntryMode === 'plan') {
                 const dateInput = document.getElementById('plan-date');
@@ -2380,13 +2519,21 @@
                 if (!date) { alert('日付を選択してください。'); return; }
                 if (!title) { alert('予定の内容を入力してください。'); return; }
 
+                const originalPlan = editingEntryId ? d.plans.find(p => p.id === editingEntryId) : null;
+                if (editingEntryId && !originalPlan) { alert('編集対象の予定が見つかりません。'); return; }
                 const newPlan = {
-                    id: 'plan_' + Date.now(),
+                    id: originalPlan ? originalPlan.id : 'plan_' + Date.now(),
                     title: title,
                     date: date,
                     memo: memo
                 };
-                d.plans.push(newPlan);
+                if (originalPlan) {
+                    const index = d.plans.findIndex(p => p.id === editingEntryId);
+                    if (index < 0) { alert('編集対象の予定が見つかりません。'); return; }
+                    d.plans[index] = { ...d.plans[index], ...newPlan };
+                } else {
+                    d.plans.push(newPlan);
+                }
             }
             else if (currentEntryMode === 'bulk') {
                 const rows = document.querySelectorAll('#bulk-table-body tr');
@@ -2471,9 +2618,12 @@
                             </div>
                             ${p.memo ? `<p class="text-[10px] text-slate-500 mt-0.5">${p.memo}</p>` : ''}
                         </div>
-                        <button onclick="deletePlan('${p.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition">
-                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                        </button>
+                        <div class="flex items-center gap-1">
+                            <button onclick="editPlan('${p.id}')" class="text-indigo-500 p-1.5 rounded-lg bg-indigo-50 transition" aria-label="予定を編集"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                            <button onclick="deletePlan('${p.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition" aria-label="予定を削除">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </div>
                     `;
                     listContainer.appendChild(item);
                 });
@@ -2482,19 +2632,21 @@
                     const item = document.createElement('div');
                     item.className = "flex justify-between items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/80";
                     const isInc = t.type === 'income';
-                    const detailText = t.memo ? `${t.tagName} (${t.memo})` : t.tagName;
+                    const detailText = escapeHtmlText(t.memo ? `${t.tagName}\n${t.memo}` : t.tagName);
 
                     item.innerHTML = `
-                        <div>
-                            <p class="font-extrabold text-slate-700">${detailText}</p>
+                        <div class="min-w-0">
+                            <p class="font-extrabold text-slate-700 whitespace-pre-wrap">${detailText}</p>
                             <span class="text-[10px] text-slate-400 font-bold">${isInc ? '収入 💰' : '支出 💸'}</span>
+                            ${t.isSpecial ? '<span class="inline-block mt-1 text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md font-extrabold">特別な支出</span>' : ''}
                         </div>
                         <div class="flex items-center space-x-3">
                             <span class="font-black ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
                                 ${isInc ? '+' : '-'}¥${t.amount.toLocaleString()}
                             </span>
                             ${!t.isSalaryAuto ? `
-                                <button onclick="deleteTransaction('${t.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition">
+                                <button onclick="editTransaction('${t.id}')" class="text-indigo-500 p-1.5 rounded-lg bg-indigo-50 transition" aria-label="明細を編集"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button onclick="deleteTransaction('${t.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition" aria-label="明細を削除">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
                             ` : '<span class="text-[10px] text-slate-400 font-bold">自動</span>'}
@@ -2525,6 +2677,7 @@
         }
 
         function deleteTransaction(id) {
+            if (cloudLoadState !== 'ready') { alert('データの読み込みが完了していないため削除できません。'); return; }
             if (!confirm('この明細を削除しますか？')) return;
             window.kakeiboData.transactions = window.kakeiboData.transactions.filter(t => t.id !== id);
             window.saveDataToCloud();
@@ -2533,6 +2686,7 @@
         }
 
         function deletePlan(id) {
+            if (cloudLoadState !== 'ready') { alert('データの読み込みが完了していないため削除できません。'); return; }
             if (!confirm('この予定を削除しますか？')) return;
             window.kakeiboData.plans = window.kakeiboData.plans.filter(p => p.id !== id);
             window.saveDataToCloud();
