@@ -22,133 +22,6 @@
         .anniversary-badge-animation {
             animation: pulse-attention 2.5s infinite ease-in-out;
         }
-        /* 入力画面をスマホでも無理なく操作できる寸法に統一 */
-        #add-modal, #day-detail-modal { padding: 10px; }
-        #add-modal-content, #day-detail-modal-content {
-            width: min(100%, 500px); max-height: calc(100dvh - 20px);
-            padding: 14px; border-radius: 20px; gap: 10px;
-            overflow: hidden; box-sizing: border-box;
-        }
-        #add-modal-content > .overflow-y-auto { min-height: 0; overscroll-behavior: contain; }
-        #add-modal-content input:not([type="checkbox"]),
-        #add-modal-content select, #add-modal-content textarea,
-        #day-detail-modal-content textarea {
-            min-width: 0; max-width: 100%; box-sizing: border-box;
-            font-size: 14px; border-radius: 11px;
-        }
-        #add-modal-content label { line-height: 1.45; }
-        #add-modal-content button, #day-detail-modal-content button { touch-action: manipulation; }
-        #tag-select-container { max-height: 88px; }
-        #tx-memo { min-height: 64px; max-height: 110px; resize: vertical; }
-        #add-modal-content #save-tx-btn { min-height: 42px; border-radius: 12px; }
-        @media (max-width: 480px) {
-            #add-modal-content, #day-detail-modal-content { padding: 12px; border-radius: 17px; }
-            #add-modal-content .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; }
-            #add-modal-content .grid.grid-cols-2 { gap: 6px; }
-            #add-modal-content .grid.grid-cols-2 button { min-height: 38px; }
-            #add-modal-content #tx-amount { font-size: 16px; }
-        }
-        /* スマホ優先：単発入力をスクロールなしで完結させる */
-        @media (max-width: 600px) {
-            #add-modal { padding: 6px !important; align-items: center !important; }
-            #add-modal-content {
-                width: 100% !important;
-                max-width: 430px !important;
-                max-height: calc(100dvh - 12px) !important;
-                padding: 10px !important;
-                border-radius: 16px !important;
-                gap: 5px !important;
-            }
-            #add-modal-content > .flex.justify-between { min-height: 24px; }
-            #add-modal-title { font-size: 13px !important; }
-            #add-modal-content > .overflow-y-auto {
-                min-height: 0 !important;
-                padding-right: 0 !important;
-                overscroll-behavior: none;
-            }
-            #add-modal-content:has(#form-tx-section:not(.hidden)) > .overflow-y-auto {
-                overflow: hidden !important;
-            }
-            #add-modal-content > .overflow-y-auto > .grid.grid-cols-3 {
-                padding: 3px !important;
-                gap: 3px !important;
-                border-radius: 10px !important;
-                margin-bottom: 5px !important;
-            }
-            #add-modal-content > .overflow-y-auto > .grid.grid-cols-3 button {
-                padding: 6px 2px !important;
-                min-height: 30px !important;
-                font-size: 10px !important;
-                white-space: nowrap;
-            }
-            #form-tx-section { gap: 5px !important; }
-            #form-tx-section > * { margin-top: 5px !important; }
-            #form-tx-section > *:first-child { margin-top: 0 !important; }
-            #form-tx-section > div:first-child {
-                min-height: 32px;
-                padding: 5px 8px !important;
-                border-radius: 9px !important;
-            }
-            #form-tx-section label {
-                font-size: 10px !important;
-                line-height: 1.2 !important;
-                margin-bottom: 3px !important;
-            }
-            #form-tx-section .grid.grid-cols-2 { gap: 6px !important; }
-            #form-tx-section .grid.grid-cols-2 button {
-                min-height: 32px !important;
-                padding: 5px 8px !important;
-                border-radius: 9px !important;
-                font-size: 12px !important;
-            }
-            #tag-select-container {
-                max-height: 54px !important;
-                min-height: 34px;
-                overflow-y: auto !important;
-                padding: 4px !important;
-                gap: 4px !important;
-                border-radius: 9px !important;
-            }
-            #tag-select-container button {
-                min-height: 25px !important;
-                padding: 4px 8px !important;
-                font-size: 10px !important;
-                border-radius: 7px !important;
-            }
-            #form-tx-section input:not([type=checkbox]),
-            #form-tx-section select {
-                height: 35px !important;
-                min-height: 35px !important;
-                padding: 5px 9px !important;
-                font-size: 14px !important;
-                border-radius: 9px !important;
-            }
-            #tx-memo {
-                height: 42px !important;
-                min-height: 42px !important;
-                max-height: 42px !important;
-                padding: 6px 9px !important;
-                font-size: 12px !important;
-                line-height: 1.35 !important;
-                resize: none !important;
-            }
-            #tx-special-wrap {
-                min-height: 31px;
-                padding: 5px 7px !important;
-                gap: 6px !important;
-                border-radius: 8px !important;
-                font-size: 10px !important;
-                line-height: 1.25 !important;
-            }
-            #tx-special-wrap input { width: 15px; height: 15px; flex: 0 0 auto; }
-            #tx-special-wrap span span { font-size: 9px !important; }
-            #add-modal-content #save-tx-btn {
-                min-height: 38px !important;
-                padding: 8px !important;
-                border-radius: 10px !important;
-                font-size: 12px !important;
-            }
-        }
     </style>
 </head>
 <body id="app-body" class="antialiased min-h-screen pb-12 transition-colors duration-300">
@@ -393,13 +266,8 @@
                     </div>
 
                     <div>
-                        <label class="text-slate-400 font-bold block mb-1">詳細・メモ（任意・複数行可）</label>
-                        <textarea id="tx-memo" rows="3" placeholder="例: 購入した理由や内容など" class="w-full border rounded-2xl px-3.5 py-2 focus:outline-none resize-y"></textarea>
-                    </div>
-                    <label id="tx-special-wrap" class="flex items-start gap-2 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                        <input type="checkbox" id="tx-special" class="mt-0.5 accent-amber-600">
-                        <span>特別な支出として記録する<br><span class="font-normal text-[10px] text-amber-700">普段買わないもの・奮発した買い物など</span></span>
-                    </label>
+                        <label class="text-slate-400 font-bold block mb-1">詳細・メモ（任意）</label>
+                        <input type="text" id="tx-memo" placeholder="例: メモ書きなど" class="w-full border rounded-2xl px-3.5 py-2 focus:outline-none">
                     </div>
                 </div>
 
@@ -541,27 +409,11 @@
                 </label>
             </div>
             
-            <div class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-3 space-y-2 shrink-0">
-                <label for="daily-memo-input" class="font-extrabold text-indigo-800">この日のメモ</label>
-                <textarea id="daily-memo-input" rows="2" placeholder="その日の出来事や補足など（複数行可）" class="w-full border border-indigo-100 bg-white rounded-xl px-3 py-2 focus:outline-none resize-y"></textarea>
-                <button type="button" onclick="saveDailyMemo()" class="w-full py-2 bg-indigo-600 text-white rounded-xl font-bold">日メモを保存</button>
-            </div>
             <div id="day-detail-list" class="space-y-2 overflow-y-auto text-xs flex-1 pr-1"></div>
 
             <button onclick="openAddModalFromDetail()" id="detail-add-btn" class="w-full py-2.5 font-bold rounded-2xl text-xs transition shrink-0">
                 + この日に追加する
             </button>
-        </div>
-    </div>
-
-    <!-- 復元前の選択モーダル -->
-    <div id="restore-choice-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center z-[70] p-4">
-        <div class="bg-white rounded-3xl p-5 max-w-sm w-full shadow-2xl space-y-3">
-            <h3 class="font-extrabold text-sm text-slate-800">バックアップから復元しますか？</h3>
-            <p class="text-xs leading-relaxed text-slate-600">復元すると、現在のデータは選択したバックアップの内容に置き換わります。今のデータが必要になる場合に備え、バックアップを取ってからの復元をおすすめします。</p>
-            <button type="button" onclick="chooseRestoreAction('backup')" class="w-full py-3 bg-slate-800 text-white rounded-xl font-extrabold text-xs">バックアップを取って復元</button>
-            <button type="button" onclick="chooseRestoreAction('direct')" class="w-full py-3 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl font-extrabold text-xs">バックアップを取らずに復元</button>
-            <button type="button" onclick="chooseRestoreAction('cancel')" class="w-full py-2.5 text-slate-500 rounded-xl font-bold text-xs">キャンセル</button>
         </div>
     </div>
 
@@ -666,10 +518,10 @@
                 </button>
                 <div class="border rounded-2xl p-3 space-y-2">
                     <p class="font-extrabold text-slate-700">バックアップから復元</p>
-                    <p class="text-slate-500 leading-relaxed">復元すると現在のクラウドデータは選択したファイルの内容に置き換わります。今のデータが必要になる場合に備え、先にバックアップを取ることをおすすめします。</p>
+                    <p class="text-slate-500 leading-relaxed">選択したファイルの内容で、現在のクラウドデータを置き換えます。復元前に現在のデータのバックアップダウンロードを開始します。</p>
                     <label class="block w-full py-3 bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-xl text-center font-extrabold cursor-pointer border border-rose-200">バックアップファイルを選択<input type="file" accept="application/json,.json" class="hidden" onchange="restoreCloudBackup(event)"></label>
                 </div>
-                <p class="text-[10px] text-slate-400 leading-relaxed">※JSONバックアップには収支データ・設定・日ごとのメモが含まれます。レシート画像を追加した場合、画像ファイルは別途バックアップ方法を用意します。</p>
+                <p class="text-[10px] text-slate-400 leading-relaxed">※このJSONバックアップには収支データや設定が含まれます。今後追加するレシート画像などのファイル本体は、別途バックアップ対象にする予定です。</p>
             </div>
 
             <div id="settings-page-theme" class="space-y-4 text-xs overflow-y-auto flex-1 pr-1 hidden">
@@ -965,7 +817,7 @@
             anniversaries: [], tabInitialFunds: {}, targetConfigs: {}, excludedDates: [],
             periodConfig: { mode: 'month', startDate: '', endDate: '' },
             salaryConfig: { day: 25, rule: 'prev', amount: '' },
-            transactions: [], plans: [], dailyMemos: {}
+            transactions: [], plans: []
         };
 
         function isPlainObject(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
@@ -975,7 +827,7 @@
             if (!Array.isArray(d.transactions) || !d.transactions.every(x => isPlainObject(x) && typeof x.id === 'string' && typeof x.date === 'string' && Number.isFinite(Number(x.amount)))) return false;
             if (!Array.isArray(d.plans) || !d.plans.every(x => isPlainObject(x) && typeof x.id === 'string' && typeof x.date === 'string')) return false;
             for (const k of ['anniversaries','excludedDates']) if (d[k] !== undefined && !Array.isArray(d[k])) return false;
-            for (const k of ['tabInitialFunds','targetConfigs','periodConfig','salaryConfig','dailyMemos']) if (d[k] !== undefined && !isPlainObject(d[k])) return false;
+            for (const k of ['tabInitialFunds','targetConfigs','periodConfig','salaryConfig']) if (d[k] !== undefined && !isPlainObject(d[k])) return false;
             return true;
         }
         function showCloudSafety(state, message = '') {
@@ -1103,7 +955,6 @@
             return true;
         };
 
-        let pendingRestoreData = null;
         window.restoreCloudBackup = async function(event) {
             const file = event.target.files?.[0]; event.target.value = '';
             if (!file || !currentUserUid) return;
@@ -1111,37 +962,16 @@
                 if (cloudLoadState !== 'ready') throw new Error('現在のクラウドデータを正常に読み込めていないため、復元を停止しました。先に再読み込みしてください。');
                 const data = JSON.parse(await file.text());
                 if (!isValidCloudData(data)) throw new Error('バックアップのデータ形式が正しくありません。');
-                pendingRestoreData = data;
-                const choice = document.getElementById('restore-choice-modal');
-                choice.classList.remove('hidden'); choice.classList.add('flex');
-            } catch (e) {
-                console.error('復元ファイル確認エラー:', e);
-                alert(e.message || 'バックアップファイルを確認できませんでした。');
-            }
-        };
-
-        window.chooseRestoreAction = async function(action) {
-            const choice = document.getElementById('restore-choice-modal');
-            choice.classList.add('hidden'); choice.classList.remove('flex');
-            if (action === 'cancel' || !pendingRestoreData) { pendingRestoreData = null; return; }
-            const data = pendingRestoreData;
-            pendingRestoreData = null;
-            const uid = currentUserUid;
-            if (!uid || cloudLoadState !== 'ready') { alert('クラウドデータを読み込めていないため、復元を中止しました。'); return; }
-            try {
-                if (action === 'backup' && !window.downloadCloudBackup()) return;
+                if (!confirm('復元前に、現在のデータのバックアップダウンロードを開始します。ファイルが端末に保存されたことを確認してから、選択したバックアップでクラウドデータを置き換えてください。続けますか？')) return;
+                if (!window.downloadCloudBackup()) throw new Error('現在のデータのバックアップを作成できなかったため、復元を中止しました。');
+                const uid = currentUserUid;
                 await runTransaction(db, async tx => {
                     const ref = cloudDocRef(uid);
                     const snap = await tx.get(ref);
                     if (!snap.exists()) throw new Error('保存先データが見つからないため、復元を中止しました。');
                     tx.set(ref, data);
                 });
-                if (uid !== currentUserUid) return;
-                window.kakeiboData = { ...window.kakeiboData, ...data, dailyMemos: data.dailyMemos || {} };
-                cloudLoadState = 'ready';
-                hideCloudSafety();
-                initApp();
-                alert('バックアップを復元しました。');
+                if (await loadDataFromCloud(uid) && uid === currentUserUid) initApp();
             } catch (e) {
                 console.error('復元エラー:', e);
                 showCloudSafety('error', e.message || 'バックアップの復元に失敗しました。');
@@ -1175,7 +1005,6 @@
         let currentMonth = now.getMonth() + 1;
         let currentTabId = 'all';
         let currentEntryMode = 'tx';
-        let editingEntryId = null;
         let currentTxType = 'expense';
         let selectedTagId = '';
         let settingTagType = 'expense';
@@ -2410,9 +2239,6 @@
         }
 
         function openAddModal(dateStr = '') {
-            editingEntryId = null;
-            const saveBtn = document.getElementById('save-tx-btn');
-            if (saveBtn) saveBtn.innerText = '保存する';
             closeDayDetailModal();
             if (!dateStr) {
                 dateStr = `${currentYear}-${String(currentMonth).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -2431,8 +2257,6 @@
             if (planDateInput) planDateInput.value = dateStr;
             if (amtInput) amtInput.value = '';
             if (memoInput) memoInput.value = '';
-            const specialInput = document.getElementById('tx-special');
-            if (specialInput) specialInput.checked = false;
             if (planMemoInput) planMemoInput.value = '';
             if (titleInput) titleInput.value = '';
             
@@ -2445,41 +2269,6 @@
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
             }
-        }
-
-        function editTransaction(id) {
-            const tx = (window.kakeiboData.transactions || []).find(x => x.id === id);
-            if (!tx || tx.isSalaryAuto) return;
-            openAddModal(tx.date);
-            editingEntryId = id;
-            currentTxType = tx.type || 'expense';
-            selectedTagId = tx.tagId || ((window.kakeiboData.tags[tx.type || 'expense'] || []).find(t => t.name === tx.tagName)?.id || '');
-            setEntryMode('tx');
-            setTxType(currentTxType);
-            const tagList = window.kakeiboData.tags[currentTxType] || [];
-            if (!tagList.some(t => t.id === selectedTagId)) selectedTagId = '';
-            renderTagSelector();
-            document.getElementById('tx-date').value = tx.date || '';
-            document.getElementById('tx-amount').value = tx.amount ?? '';
-            document.getElementById('tx-memo').value = tx.memo || '';
-            document.getElementById('tx-special').checked = !!tx.isSpecial;
-            const saveBtn = document.getElementById('save-tx-btn');
-            if (saveBtn) saveBtn.innerText = '変更を保存';
-            document.getElementById('add-modal-title').innerText = '登録内容を編集';
-        }
-
-        function editPlan(id) {
-            const plan = (window.kakeiboData.plans || []).find(x => x.id === id);
-            if (!plan) return;
-            openAddModal(plan.date);
-            editingEntryId = id;
-            setEntryMode('plan');
-            document.getElementById('plan-date').value = plan.date || '';
-            document.getElementById('plan-title').value = plan.title || '';
-            document.getElementById('plan-memo').value = plan.memo || '';
-            const saveBtn = document.getElementById('save-tx-btn');
-            if (saveBtn) saveBtn.innerText = '変更を保存';
-            document.getElementById('add-modal-title').innerText = '予定を編集';
         }
 
         function closeAddModal() {
@@ -2544,15 +2333,7 @@
                     incBtn.className = "py-2 rounded-2xl font-bold bg-emerald-500 text-white shadow-sm transition";
                 }
             }
-            const specialWrap = document.getElementById('tx-special-wrap');
-            const specialInput = document.getElementById('tx-special');
-            if (specialWrap) specialWrap.classList.toggle('hidden', type !== 'expense');
-            if (specialInput && type !== 'expense') specialInput.checked = false;
             renderTagSelector();
-        }
-
-        function escapeHtmlText(value) {
-            return String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
         function saveEntry() {
@@ -2566,7 +2347,6 @@
                 
                 const date = dateInput ? dateInput.value : '';
                 const memo = memoInput ? memoInput.value.trim() : '';
-                const isSpecial = !!document.getElementById('tx-special')?.checked;
                 const amount = amtInput ? Number(amtInput.value) : 0;
 
                 if (!date) { alert('日付を選択してください。'); return; }
@@ -2574,27 +2354,19 @@
 
                 const list = d.tags[currentTxType] || [];
                 const activeTag = list.find(t => t.id === selectedTagId);
-                const originalTx = editingEntryId ? d.transactions.find(t => t.id === editingEntryId) : null;
-                const tagName = activeTag ? activeTag.name : (originalTx?.tagName || '未指定');
+                const tagName = activeTag ? activeTag.name : '未指定';
 
                 const newTx = {
                     id: 'tx_' + Date.now(),
-                    tabId: originalTx?.tabId || targetTab,
-                    tagId: selectedTagId || originalTx?.tagId || '',
+                    tabId: targetTab,
+                    tagId: selectedTagId,
                     tagName: tagName,
                     type: currentTxType,
                     amount: amount,
                     date: date,
-                    memo: memo,
-                    isSpecial: isSpecial
+                    memo: memo
                 };
-                if (editingEntryId) {
-                    const index = d.transactions.findIndex(t => t.id === editingEntryId);
-                    if (index < 0) { alert('編集対象のデータが見つかりません。'); return; }
-                    d.transactions[index] = { ...d.transactions[index], ...newTx, id: editingEntryId };
-                } else {
-                    d.transactions.push(newTx);
-                }
+                d.transactions.push(newTx);
             } 
             else if (currentEntryMode === 'plan') {
                 const dateInput = document.getElementById('plan-date');
@@ -2614,13 +2386,7 @@
                     date: date,
                     memo: memo
                 };
-                if (editingEntryId) {
-                    const index = d.plans.findIndex(p => p.id === editingEntryId);
-                    if (index < 0) { alert('編集対象の予定が見つかりません。'); return; }
-                    d.plans[index] = { ...d.plans[index], ...newPlan, id: editingEntryId };
-                } else {
-                    d.plans.push(newPlan);
-                }
+                d.plans.push(newPlan);
             }
             else if (currentEntryMode === 'bulk') {
                 const rows = document.querySelectorAll('#bulk-table-body tr');
@@ -2667,8 +2433,6 @@
             const titleEl = document.getElementById('day-detail-title');
             if (titleEl) titleEl.innerText = `${y}年${parseInt(m)}月${parseInt(d)}日の明細・予定`;
 
-            const dailyMemoInput = document.getElementById('daily-memo-input');
-            if (dailyMemoInput) dailyMemoInput.value = (window.kakeiboData.dailyMemos || {})[dateStr] || '';
             const excludeCheck = document.getElementById('exclude-daily-check');
             if (excludeCheck) {
                 excludeCheck.checked = window.kakeiboData.excludedDates.includes(dateStr);
@@ -2707,12 +2471,9 @@
                             </div>
                             ${p.memo ? `<p class="text-[10px] text-slate-500 mt-0.5">${p.memo}</p>` : ''}
                         </div>
-                        <div class="flex items-center gap-1">
-                        <button onclick="editPlan('${p.id}')" class="text-indigo-500 hover:text-indigo-700 p-1.5 rounded-lg bg-indigo-50 transition" aria-label="編集"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                         <button onclick="deletePlan('${p.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
-                        </div>
                     `;
                     listContainer.appendChild(item);
                 });
@@ -2721,20 +2482,18 @@
                     const item = document.createElement('div');
                     item.className = "flex justify-between items-center bg-slate-50 p-3 rounded-2xl border border-slate-200/80";
                     const isInc = t.type === 'income';
-                    const detailText = escapeHtmlText(t.memo ? `${t.tagName}\n${t.memo}` : t.tagName);
+                    const detailText = t.memo ? `${t.tagName} (${t.memo})` : t.tagName;
 
                     item.innerHTML = `
                         <div>
-                            <p class="font-extrabold text-slate-700 whitespace-pre-wrap">${detailText}</p>
+                            <p class="font-extrabold text-slate-700">${detailText}</p>
                             <span class="text-[10px] text-slate-400 font-bold">${isInc ? '収入 💰' : '支出 💸'}</span>
-                            ${t.isSpecial ? '<span class="inline-block mt-1 text-[9px] bg-amber-100 text-amber-700 px-1.5 py-0.5 rounded-md font-extrabold">特別な支出</span>' : ''}
                         </div>
-                        <div class="flex items-center space-x-2">
+                        <div class="flex items-center space-x-3">
                             <span class="font-black ${isInc ? 'text-emerald-600' : 'text-rose-600'}">
                                 ${isInc ? '+' : '-'}¥${t.amount.toLocaleString()}
                             </span>
                             ${!t.isSalaryAuto ? `
-                                <button onclick="editTransaction('${t.id}')" class="text-indigo-500 hover:text-indigo-700 p-1.5 rounded-lg bg-indigo-50 transition" aria-label="編集"><i data-lucide="pencil" class="w-4 h-4"></i></button>
                                 <button onclick="deleteTransaction('${t.id}')" class="text-slate-400 hover:text-rose-500 p-1 transition">
                                     <i data-lucide="trash-2" class="w-4 h-4"></i>
                                 </button>
@@ -2751,18 +2510,6 @@
                 modal.classList.add('flex');
             }
             lucide.createIcons();
-        }
-
-        function saveDailyMemo() {
-            if (!selectedDateForModal || cloudLoadState !== 'ready') { alert('データの読み込みが完了していないため保存できません。'); return; }
-            const input = document.getElementById('daily-memo-input');
-            const value = input ? input.value : '';
-            if (!window.kakeiboData.dailyMemos) window.kakeiboData.dailyMemos = {};
-            if (value.trim()) window.kakeiboData.dailyMemos[selectedDateForModal] = value;
-            else delete window.kakeiboData.dailyMemos[selectedDateForModal];
-            window.saveDataToCloud().then(ok => {
-                if (ok) alert('この日のメモを保存しました。');
-            });
         }
 
         function closeDayDetailModal() {
