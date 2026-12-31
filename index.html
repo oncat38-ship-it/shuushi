@@ -878,7 +878,11 @@
                 return true;
             } catch (e) {
                 console.error('読み込みエラー:', e);
-                if (token === cloudLoadToken) showCloudSafety('error');
+                if (token === cloudLoadToken) {
+                    const code = e && e.code ? String(e.code) : 'unknown';
+                    const detail = e && e.message ? String(e.message) : '詳細不明';
+                    showCloudSafety('error', 'クラウド読み込みエラー [' + code + ']：' + detail + '。データ保護のため保存は停止しています。');
+                }
                 return false;
             }
         }
