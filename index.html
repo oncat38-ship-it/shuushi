@@ -712,7 +712,6 @@
         import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getFirestore, doc, getDoc, setDoc, runTransaction, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
         import { getStorage, ref as storageRef, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-storage.js";
-        import { createWorker } from "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js";
 
         const firebaseConfig = {
           apiKey: "AIzaSyAoNZm6KwPQuWbC0W65sOh4soLMx1UoUrQ",
@@ -733,9 +732,13 @@
         // OCRはブラウザ内で実行。画像の文字を外部のOCR APIへ送信しません。
         window.readReceiptImage = async function(file, onProgress) {
             if (!file || !file.type.startsWith('image/')) throw new Error('画像ファイルを選択してください。');
-            if (!receiptOcrWorker) receiptOcrWorker = await createWorker('jpn+eng', 1, {
-                logger: m => { if (m.status === 'recognizing text' && onProgress) onProgress(Math.round((m.progress || 0) * 100)); }
-            });
+            if (!receiptOcrWorker) {
+                // OCRライブラリは画像選択時にだけ読み込む。起動時のFirebase処理から分離する。
+                const { createWorker } = await import('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js');
+                receiptOcrWorker = await createWorker('jpn+eng', 1, {
+                    logger: m => { if (m.status === 'recognizing text' && onProgress) onProgress(Math.round((m.progress || 0) * 100)); }
+                });
+            }
             const result = await receiptOcrWorker.recognize(file);
             return result.data.text || '';
         };
